@@ -1,0 +1,350 @@
+<!-- <!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ADS-B</title>
+  <meta name="description" content="IntroductionHaving bought an RTL-SDR compatible dongle recently I thought I could see what I could make it do. So one for the first things I did successfully...">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4000/electronics/2013/05/21/ads-b.html">
+  <link rel="alternate" type="application/rss+xml" title="Aaron Brown.net" href="http://localhost:4000/feed.xml">
+</head>
+
+
+  <body>
+
+    <header class="site-header">
+
+  <div class="wrapper">
+
+    <a class="site-title" href="/">Aaron Brown.net</a>
+
+    <nav class="site-nav">
+      <a href="#" class="menu-icon">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+
+      <div class="trigger">
+        
+          
+          <a class="page-link" href="/about.html">About</a>
+          
+        
+          
+          <a class="page-link" href="/academic.html">Academic</a>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+
+    <div class="page-content">
+      <div class="wrapper">
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">ADS-B</h1>
+    <p class="post-meta"><time datetime="2013-05-21T05:45:04+10:00" itemprop="datePublished">May 21, 2013</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <h2 id="introduction">Introduction</h2>
+
+<p>Having bought an RTL-SDR compatible dongle recently I thought I could see what I could make it do. So one for the first things I did successfully was tracking planes using ADS-B.</p>
+
+<p>ADS-B or Automatic Dependant Surveillance Broadcast (http://en.wikipedia.org/wiki/Automatic_dependent_surveillance-broadcast) is used to track Aircraft, each plane is fitted with a transmitter which broadcasts its position, heading, altitude, identification and a number of other things on 1090MHz.</p>
+
+<h2><!--more--></h2>
+
+<p>##</p>
+
+<h2 id="windows">Windows</h2>
+
+<p>I first made it work quite simply in Windows using adsb# which can be found here:</p>
+
+<p>http://sdrsharp.com/index.php/a-simple-and-cheap-ads-b-receiver-using-rtl-sdr</p>
+
+<p>This connects to the dongle, tunes it to the right frequency and begins decoding the packets and pumping the out on port 47806.</p>
+
+<p>The next thing to do is to use something like ADSB Scope (http://www.sprut.de/electronic/pic/projekte/adsb/adsb_en.html#downloads) to connect to adsb# and plot the packets to actually see some planes moving.</p>
+
+<p>I did this with limited success:</p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope.png"><img class="alignnone size-medium wp-image-30" alt="adsbscope" src="http://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-300x168.png" width="300" height="168" srcset="https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-300x168.png 300w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-1024x575.png 1024w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-624x350.png 624w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope.png 1366w" sizes="(max-width: 300px) 100vw, 300px" /></a></p>
+
+<p>I left it running over night and whilst I was at work and managed to get a fairly long list of planes that had gone by:</p>
+
+<pre>7C7EEE #Australia 16:50:17
+ 7F03EC #Australia &gt; 16:51:48
+ 7C6D39 VH-VUZ B738 B738 &gt; 16:53:13
+ 7C1470 VH-EBM A332 A330-202 &gt; 16:54:41
+ 7F03EC #Australia &lt; 16:56:51
+ 7C6D39 VH-VUZ B738 B738 17:00:00
+ 7C80B7 VH-ZPL E190 ERJ 190-100IGW &gt; 17:00:44
+ 7C1470 VH-EBM A332 A330-202 &lt; 17:04:25
+ 7C6B09 VH-VFF A320 A320 &lt; 17:06:47
+ 7C6A58 VH-VAI &lt; 17:09:49
+ 7C80B7 VH-ZPL E190 ERJ 190-100IGW 17:20:31
+ 7C6B38 VH-VGQ A320 A320 &gt; 17:24:42
+ 7C6C2D VH-VNJ A320 A320-232 &gt; 17:29:46
+ 7C146B VH-EBH A332 A330-202 &lt; 17:30:38 QFA773
+ 7C6C2D VH-VNJ A320 A320-232 17:39:06
+ 7C6B38 VH-VGQ A320 A320 &lt; 17:42:36 JST737
+ C81DD5 ZK-ZQF B738 B738 17:44:16
+ 7C802C VH-ZLQ SF34 340B &gt; 17:48:11
+ 7C7527 VH-XFD A332 A332 &gt; 17:51:01
+ 7C146A VH-EBG A332 A330-203 &lt; 17:54:41 QFA569
+ 7C802C VH-ZLQ SF34 340B &lt; 17:56:21
+ 7C7527 VH-XFD A332 A332 18:03:03
+ 7C6B4F VH-VHD A319 A319-115X(CJ) &gt; 18:03:04
+ 7C6A89 VH-VBV B737 B737 &gt; 18:03:06
+ 7C5B59 VH-SBV DH8C DH8C &lt; 18:08:18
+ 7C6A89 VH-VBV B737 B737 &lt; 18:08:51
+ 7C6B4F VH-VHD A319 A319-115X(CJ) 18:21:57
+ 7C6599 #Australia 18:27:56
+ 7C52FA VH-QOC DH8D DH8D &gt; 18:30:13
+ C8169D ZK-OJA A320 A320-232 &gt; 18:37:21
+ 7C6B0B VH-VFH A320 A320 &lt; 18:37:48
+ C8169D ZK-OJA A320 A320-232 18:43:31
+ 7C6A57 VH-VAH BE20 BE20 &gt; 18:44:12
+ 7C4E1C VH-PPQ D328 328-110 &gt; 18:45:10
+ 7C52FA VH-QOC DH8D DH8D 18:46:03
+ 7C1479 #Australia &lt; 18:48:32
+ 7C6599 #Australia 18:52:19
+ 7C146C VH-EBI A332 A330-202 &gt; 18:53:05
+ 7C6C5A VH-VOS B738 B737-8FE &gt; 18:55:03
+ 7C6D25 VH-VUF B738 B737-8FE 19:00:28
+ 7C4E1C VH-PPQ D328 328-110 &lt; 19:00:29 PPQ
+ 7C6A57 VH-VAH BE20 BE20 &lt; 19:02:17 AM312
+ 7C146C VH-EBI A332 A330-202 &lt; 19:03:09 QFA571
+ 7C15AF VH-EKH SF34 SF34 19:08:14
+ CDCF28 #ufo &gt; 19:09:59
+ 7C6C5A VH-VOS B738 B737-8FE 19:10:19
+ 7C802C VH-ZLQ SF34 340B &gt; 19:14:11
+ CDCF28 #ufo 19:16:37
+ 7C5B59 VH-SBV DH8C DH8C &gt; 19:19:43
+ 7C6599 #Australia &gt; 19:19:44
+ 7C6599 #Australia &lt; 19:24:47
+ 7C6C27 VH-VND A320 A320-232 19:26:22
+ 7C1470 VH-EBM A332 A330-202 &lt; 19:26:33 QFA481
+ 7C52FD VH-QOF DH8D DH8D 19:30:03
+ 7C5B59 VH-SBV DH8C DH8C &lt; 19:31:07
+ 7C6599 #Australia 19:33:38</pre>
+
+  </div>
+
+</article>
+
+      </div>
+    </div>
+
+    <footer class="site-footer">
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Aaron Brown.net</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>Aaron Brown.net</li>
+          <li><a href="mailto:"></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        <ul class="social-media-list">
+          
+
+          
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p></p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+  </body>
+
+</html> -->
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+
+<!-- Begin Jekyll SEO tag v2.3.0 -->
+<title>ADS-B | Aaron Brown.net</title>
+<meta property="og:title" content="ADS-B" />
+<meta name="author" content="aaron" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction Having bought an RTL-SDR compatible dongle recently I thought I could see what I could make it do. So one for the first things I did successfully was tracking planes using ADS-B. ADS-B or Automatic Dependant Surveillance Broadcast (http://en.wikipedia.org/wiki/Automatic_dependent_surveillance-broadcast) is used to track Aircraft, each plane is fitted with a transmitter which broadcasts its position, heading, altitude, identification and a number of other things on 1090MHz. ## Windows I first made it work quite simply in Windows using adsb# which can be found here: http://sdrsharp.com/index.php/a-simple-and-cheap-ads-b-receiver-using-rtl-sdr This connects to the dongle, tunes it to the right frequency and begins decoding the packets and pumping the out on port 47806. The next thing to do is to use something like ADSB Scope (http://www.sprut.de/electronic/pic/projekte/adsb/adsb_en.html#downloads) to connect to adsb# and plot the packets to actually see some planes moving. I did this with limited success: I left it running over night and whilst I was at work and managed to get a fairly long list of planes that had gone by: 7C7EEE #Australia 16:50:17 7F03EC #Australia &gt; 16:51:48 7C6D39 VH-VUZ B738 B738 &gt; 16:53:13 7C1470 VH-EBM A332 A330-202 &gt; 16:54:41 7F03EC #Australia &lt; 16:56:51 7C6D39 VH-VUZ B738 B738 17:00:00 7C80B7 VH-ZPL E190 ERJ 190-100IGW &gt; 17:00:44 7C1470 VH-EBM A332 A330-202 &lt; 17:04:25 7C6B09 VH-VFF A320 A320 &lt; 17:06:47 7C6A58 VH-VAI &lt; 17:09:49 7C80B7 VH-ZPL E190 ERJ 190-100IGW 17:20:31 7C6B38 VH-VGQ A320 A320 &gt; 17:24:42 7C6C2D VH-VNJ A320 A320-232 &gt; 17:29:46 7C146B VH-EBH A332 A330-202 &lt; 17:30:38 QFA773 7C6C2D VH-VNJ A320 A320-232 17:39:06 7C6B38 VH-VGQ A320 A320 &lt; 17:42:36 JST737 C81DD5 ZK-ZQF B738 B738 17:44:16 7C802C VH-ZLQ SF34 340B &gt; 17:48:11 7C7527 VH-XFD A332 A332 &gt; 17:51:01 7C146A VH-EBG A332 A330-203 &lt; 17:54:41 QFA569 7C802C VH-ZLQ SF34 340B &lt; 17:56:21 7C7527 VH-XFD A332 A332 18:03:03 7C6B4F VH-VHD A319 A319-115X(CJ) &gt; 18:03:04 7C6A89 VH-VBV B737 B737 &gt; 18:03:06 7C5B59 VH-SBV DH8C DH8C &lt; 18:08:18 7C6A89 VH-VBV B737 B737 &lt; 18:08:51 7C6B4F VH-VHD A319 A319-115X(CJ) 18:21:57 7C6599 #Australia 18:27:56 7C52FA VH-QOC DH8D DH8D &gt; 18:30:13 C8169D ZK-OJA A320 A320-232 &gt; 18:37:21 7C6B0B VH-VFH A320 A320 &lt; 18:37:48 C8169D ZK-OJA A320 A320-232 18:43:31 7C6A57 VH-VAH BE20 BE20 &gt; 18:44:12 7C4E1C VH-PPQ D328 328-110 &gt; 18:45:10 7C52FA VH-QOC DH8D DH8D 18:46:03 7C1479 #Australia &lt; 18:48:32 7C6599 #Australia 18:52:19 7C146C VH-EBI A332 A330-202 &gt; 18:53:05 7C6C5A VH-VOS B738 B737-8FE &gt; 18:55:03 7C6D25 VH-VUF B738 B737-8FE 19:00:28 7C4E1C VH-PPQ D328 328-110 &lt; 19:00:29 PPQ 7C6A57 VH-VAH BE20 BE20 &lt; 19:02:17 AM312 7C146C VH-EBI A332 A330-202 &lt; 19:03:09 QFA571 7C15AF VH-EKH SF34 SF34 19:08:14 CDCF28 #ufo &gt; 19:09:59 7C6C5A VH-VOS B738 B737-8FE 19:10:19 7C802C VH-ZLQ SF34 340B &gt; 19:14:11 CDCF28 #ufo 19:16:37 7C5B59 VH-SBV DH8C DH8C &gt; 19:19:43 7C6599 #Australia &gt; 19:19:44 7C6599 #Australia &lt; 19:24:47 7C6C27 VH-VND A320 A320-232 19:26:22 7C1470 VH-EBM A332 A330-202 &lt; 19:26:33 QFA481 7C52FD VH-QOF DH8D DH8D 19:30:03 7C5B59 VH-SBV DH8C DH8C &lt; 19:31:07 7C6599 #Australia 19:33:38" />
+<meta property="og:description" content="Introduction Having bought an RTL-SDR compatible dongle recently I thought I could see what I could make it do. So one for the first things I did successfully was tracking planes using ADS-B. ADS-B or Automatic Dependant Surveillance Broadcast (http://en.wikipedia.org/wiki/Automatic_dependent_surveillance-broadcast) is used to track Aircraft, each plane is fitted with a transmitter which broadcasts its position, heading, altitude, identification and a number of other things on 1090MHz. ## Windows I first made it work quite simply in Windows using adsb# which can be found here: http://sdrsharp.com/index.php/a-simple-and-cheap-ads-b-receiver-using-rtl-sdr This connects to the dongle, tunes it to the right frequency and begins decoding the packets and pumping the out on port 47806. The next thing to do is to use something like ADSB Scope (http://www.sprut.de/electronic/pic/projekte/adsb/adsb_en.html#downloads) to connect to adsb# and plot the packets to actually see some planes moving. I did this with limited success: I left it running over night and whilst I was at work and managed to get a fairly long list of planes that had gone by: 7C7EEE #Australia 16:50:17 7F03EC #Australia &gt; 16:51:48 7C6D39 VH-VUZ B738 B738 &gt; 16:53:13 7C1470 VH-EBM A332 A330-202 &gt; 16:54:41 7F03EC #Australia &lt; 16:56:51 7C6D39 VH-VUZ B738 B738 17:00:00 7C80B7 VH-ZPL E190 ERJ 190-100IGW &gt; 17:00:44 7C1470 VH-EBM A332 A330-202 &lt; 17:04:25 7C6B09 VH-VFF A320 A320 &lt; 17:06:47 7C6A58 VH-VAI &lt; 17:09:49 7C80B7 VH-ZPL E190 ERJ 190-100IGW 17:20:31 7C6B38 VH-VGQ A320 A320 &gt; 17:24:42 7C6C2D VH-VNJ A320 A320-232 &gt; 17:29:46 7C146B VH-EBH A332 A330-202 &lt; 17:30:38 QFA773 7C6C2D VH-VNJ A320 A320-232 17:39:06 7C6B38 VH-VGQ A320 A320 &lt; 17:42:36 JST737 C81DD5 ZK-ZQF B738 B738 17:44:16 7C802C VH-ZLQ SF34 340B &gt; 17:48:11 7C7527 VH-XFD A332 A332 &gt; 17:51:01 7C146A VH-EBG A332 A330-203 &lt; 17:54:41 QFA569 7C802C VH-ZLQ SF34 340B &lt; 17:56:21 7C7527 VH-XFD A332 A332 18:03:03 7C6B4F VH-VHD A319 A319-115X(CJ) &gt; 18:03:04 7C6A89 VH-VBV B737 B737 &gt; 18:03:06 7C5B59 VH-SBV DH8C DH8C &lt; 18:08:18 7C6A89 VH-VBV B737 B737 &lt; 18:08:51 7C6B4F VH-VHD A319 A319-115X(CJ) 18:21:57 7C6599 #Australia 18:27:56 7C52FA VH-QOC DH8D DH8D &gt; 18:30:13 C8169D ZK-OJA A320 A320-232 &gt; 18:37:21 7C6B0B VH-VFH A320 A320 &lt; 18:37:48 C8169D ZK-OJA A320 A320-232 18:43:31 7C6A57 VH-VAH BE20 BE20 &gt; 18:44:12 7C4E1C VH-PPQ D328 328-110 &gt; 18:45:10 7C52FA VH-QOC DH8D DH8D 18:46:03 7C1479 #Australia &lt; 18:48:32 7C6599 #Australia 18:52:19 7C146C VH-EBI A332 A330-202 &gt; 18:53:05 7C6C5A VH-VOS B738 B737-8FE &gt; 18:55:03 7C6D25 VH-VUF B738 B737-8FE 19:00:28 7C4E1C VH-PPQ D328 328-110 &lt; 19:00:29 PPQ 7C6A57 VH-VAH BE20 BE20 &lt; 19:02:17 AM312 7C146C VH-EBI A332 A330-202 &lt; 19:03:09 QFA571 7C15AF VH-EKH SF34 SF34 19:08:14 CDCF28 #ufo &gt; 19:09:59 7C6C5A VH-VOS B738 B737-8FE 19:10:19 7C802C VH-ZLQ SF34 340B &gt; 19:14:11 CDCF28 #ufo 19:16:37 7C5B59 VH-SBV DH8C DH8C &gt; 19:19:43 7C6599 #Australia &gt; 19:19:44 7C6599 #Australia &lt; 19:24:47 7C6C27 VH-VND A320 A320-232 19:26:22 7C1470 VH-EBM A332 A330-202 &lt; 19:26:33 QFA481 7C52FD VH-QOF DH8D DH8D 19:30:03 7C5B59 VH-SBV DH8C DH8C &lt; 19:31:07 7C6599 #Australia 19:33:38" />
+<link rel="canonical" href="http://localhost:4000/electronics/2013/05/21/ads-b.html" />
+<meta property="og:url" content="http://localhost:4000/electronics/2013/05/21/ads-b.html" />
+<meta property="og:site_name" content="Aaron Brown.net" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2013-05-21T05:45:04+10:00" />
+<script type="application/ld+json">
+{"name":null,"description":"Introduction Having bought an RTL-SDR compatible dongle recently I thought I could see what I could make it do. So one for the first things I did successfully was tracking planes using ADS-B. ADS-B or Automatic Dependant Surveillance Broadcast (http://en.wikipedia.org/wiki/Automatic_dependent_surveillance-broadcast) is used to track Aircraft, each plane is fitted with a transmitter which broadcasts its position, heading, altitude, identification and a number of other things on 1090MHz. ## Windows I first made it work quite simply in Windows using adsb# which can be found here: http://sdrsharp.com/index.php/a-simple-and-cheap-ads-b-receiver-using-rtl-sdr This connects to the dongle, tunes it to the right frequency and begins decoding the packets and pumping the out on port 47806. The next thing to do is to use something like ADSB Scope (http://www.sprut.de/electronic/pic/projekte/adsb/adsb_en.html#downloads) to connect to adsb# and plot the packets to actually see some planes moving. I did this with limited success: I left it running over night and whilst I was at work and managed to get a fairly long list of planes that had gone by: 7C7EEE #Australia 16:50:17 7F03EC #Australia &gt; 16:51:48 7C6D39 VH-VUZ B738 B738 &gt; 16:53:13 7C1470 VH-EBM A332 A330-202 &gt; 16:54:41 7F03EC #Australia &lt; 16:56:51 7C6D39 VH-VUZ B738 B738 17:00:00 7C80B7 VH-ZPL E190 ERJ 190-100IGW &gt; 17:00:44 7C1470 VH-EBM A332 A330-202 &lt; 17:04:25 7C6B09 VH-VFF A320 A320 &lt; 17:06:47 7C6A58 VH-VAI &lt; 17:09:49 7C80B7 VH-ZPL E190 ERJ 190-100IGW 17:20:31 7C6B38 VH-VGQ A320 A320 &gt; 17:24:42 7C6C2D VH-VNJ A320 A320-232 &gt; 17:29:46 7C146B VH-EBH A332 A330-202 &lt; 17:30:38 QFA773 7C6C2D VH-VNJ A320 A320-232 17:39:06 7C6B38 VH-VGQ A320 A320 &lt; 17:42:36 JST737 C81DD5 ZK-ZQF B738 B738 17:44:16 7C802C VH-ZLQ SF34 340B &gt; 17:48:11 7C7527 VH-XFD A332 A332 &gt; 17:51:01 7C146A VH-EBG A332 A330-203 &lt; 17:54:41 QFA569 7C802C VH-ZLQ SF34 340B &lt; 17:56:21 7C7527 VH-XFD A332 A332 18:03:03 7C6B4F VH-VHD A319 A319-115X(CJ) &gt; 18:03:04 7C6A89 VH-VBV B737 B737 &gt; 18:03:06 7C5B59 VH-SBV DH8C DH8C &lt; 18:08:18 7C6A89 VH-VBV B737 B737 &lt; 18:08:51 7C6B4F VH-VHD A319 A319-115X(CJ) 18:21:57 7C6599 #Australia 18:27:56 7C52FA VH-QOC DH8D DH8D &gt; 18:30:13 C8169D ZK-OJA A320 A320-232 &gt; 18:37:21 7C6B0B VH-VFH A320 A320 &lt; 18:37:48 C8169D ZK-OJA A320 A320-232 18:43:31 7C6A57 VH-VAH BE20 BE20 &gt; 18:44:12 7C4E1C VH-PPQ D328 328-110 &gt; 18:45:10 7C52FA VH-QOC DH8D DH8D 18:46:03 7C1479 #Australia &lt; 18:48:32 7C6599 #Australia 18:52:19 7C146C VH-EBI A332 A330-202 &gt; 18:53:05 7C6C5A VH-VOS B738 B737-8FE &gt; 18:55:03 7C6D25 VH-VUF B738 B737-8FE 19:00:28 7C4E1C VH-PPQ D328 328-110 &lt; 19:00:29 PPQ 7C6A57 VH-VAH BE20 BE20 &lt; 19:02:17 AM312 7C146C VH-EBI A332 A330-202 &lt; 19:03:09 QFA571 7C15AF VH-EKH SF34 SF34 19:08:14 CDCF28 #ufo &gt; 19:09:59 7C6C5A VH-VOS B738 B737-8FE 19:10:19 7C802C VH-ZLQ SF34 340B &gt; 19:14:11 CDCF28 #ufo 19:16:37 7C5B59 VH-SBV DH8C DH8C &gt; 19:19:43 7C6599 #Australia &gt; 19:19:44 7C6599 #Australia &lt; 19:24:47 7C6C27 VH-VND A320 A320-232 19:26:22 7C1470 VH-EBM A332 A330-202 &lt; 19:26:33 QFA481 7C52FD VH-QOF DH8D DH8D 19:30:03 7C5B59 VH-SBV DH8C DH8C &lt; 19:31:07 7C6599 #Australia 19:33:38","author":{"@type":"Person","name":"aaron"},"@type":"BlogPosting","url":"http://localhost:4000/electronics/2013/05/21/ads-b.html","publisher":null,"image":null,"headline":"ADS-B","dateModified":"2013-05-21T05:45:04+10:00","datePublished":"2013-05-21T05:45:04+10:00","sameAs":null,"mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/electronics/2013/05/21/ads-b.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+    <script src="/assets/js/respond.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+    <link rel="stylesheet" href="/assets/css/ie.css">
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+  </head>
+  <body>
+      <div id="header">
+        <nav>
+          <li class="fork"><a href="">View On GitHub</a></li>
+          
+        </nav>
+      </div><!-- end header -->
+
+    <div class="wrapper">
+
+      <section>
+        <div id="title">
+          <h1>Aaron Brown.net</h1>
+          <p></p>
+          <hr>
+          <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></span>
+        </div>
+
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">ADS-B</h1>
+    <p class="post-meta"><time datetime="2013-05-21T05:45:04+10:00" itemprop="datePublished">May 21, 2013</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <h2 id="introduction">Introduction</h2>
+
+<p>Having bought an RTL-SDR compatible dongle recently I thought I could see what I could make it do. So one for the first things I did successfully was tracking planes using ADS-B.</p>
+
+<p>ADS-B or Automatic Dependant Surveillance Broadcast (http://en.wikipedia.org/wiki/Automatic_dependent_surveillance-broadcast) is used to track Aircraft, each plane is fitted with a transmitter which broadcasts its position, heading, altitude, identification and a number of other things on 1090MHz.</p>
+
+<h2><!--more--></h2>
+
+<p>##</p>
+
+<h2 id="windows">Windows</h2>
+
+<p>I first made it work quite simply in Windows using adsb# which can be found here:</p>
+
+<p>http://sdrsharp.com/index.php/a-simple-and-cheap-ads-b-receiver-using-rtl-sdr</p>
+
+<p>This connects to the dongle, tunes it to the right frequency and begins decoding the packets and pumping the out on port 47806.</p>
+
+<p>The next thing to do is to use something like ADSB Scope (http://www.sprut.de/electronic/pic/projekte/adsb/adsb_en.html#downloads) to connect to adsb# and plot the packets to actually see some planes moving.</p>
+
+<p>I did this with limited success:</p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope.png"><img class="alignnone size-medium wp-image-30" alt="adsbscope" src="http://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-300x168.png" width="300" height="168" srcset="https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-300x168.png 300w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-1024x575.png 1024w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-624x350.png 624w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope.png 1366w" sizes="(max-width: 300px) 100vw, 300px" /></a></p>
+
+<p>I left it running over night and whilst I was at work and managed to get a fairly long list of planes that had gone by:</p>
+
+<pre>7C7EEE #Australia 16:50:17
+ 7F03EC #Australia &gt; 16:51:48
+ 7C6D39 VH-VUZ B738 B738 &gt; 16:53:13
+ 7C1470 VH-EBM A332 A330-202 &gt; 16:54:41
+ 7F03EC #Australia &lt; 16:56:51
+ 7C6D39 VH-VUZ B738 B738 17:00:00
+ 7C80B7 VH-ZPL E190 ERJ 190-100IGW &gt; 17:00:44
+ 7C1470 VH-EBM A332 A330-202 &lt; 17:04:25
+ 7C6B09 VH-VFF A320 A320 &lt; 17:06:47
+ 7C6A58 VH-VAI &lt; 17:09:49
+ 7C80B7 VH-ZPL E190 ERJ 190-100IGW 17:20:31
+ 7C6B38 VH-VGQ A320 A320 &gt; 17:24:42
+ 7C6C2D VH-VNJ A320 A320-232 &gt; 17:29:46
+ 7C146B VH-EBH A332 A330-202 &lt; 17:30:38 QFA773
+ 7C6C2D VH-VNJ A320 A320-232 17:39:06
+ 7C6B38 VH-VGQ A320 A320 &lt; 17:42:36 JST737
+ C81DD5 ZK-ZQF B738 B738 17:44:16
+ 7C802C VH-ZLQ SF34 340B &gt; 17:48:11
+ 7C7527 VH-XFD A332 A332 &gt; 17:51:01
+ 7C146A VH-EBG A332 A330-203 &lt; 17:54:41 QFA569
+ 7C802C VH-ZLQ SF34 340B &lt; 17:56:21
+ 7C7527 VH-XFD A332 A332 18:03:03
+ 7C6B4F VH-VHD A319 A319-115X(CJ) &gt; 18:03:04
+ 7C6A89 VH-VBV B737 B737 &gt; 18:03:06
+ 7C5B59 VH-SBV DH8C DH8C &lt; 18:08:18
+ 7C6A89 VH-VBV B737 B737 &lt; 18:08:51
+ 7C6B4F VH-VHD A319 A319-115X(CJ) 18:21:57
+ 7C6599 #Australia 18:27:56
+ 7C52FA VH-QOC DH8D DH8D &gt; 18:30:13
+ C8169D ZK-OJA A320 A320-232 &gt; 18:37:21
+ 7C6B0B VH-VFH A320 A320 &lt; 18:37:48
+ C8169D ZK-OJA A320 A320-232 18:43:31
+ 7C6A57 VH-VAH BE20 BE20 &gt; 18:44:12
+ 7C4E1C VH-PPQ D328 328-110 &gt; 18:45:10
+ 7C52FA VH-QOC DH8D DH8D 18:46:03
+ 7C1479 #Australia &lt; 18:48:32
+ 7C6599 #Australia 18:52:19
+ 7C146C VH-EBI A332 A330-202 &gt; 18:53:05
+ 7C6C5A VH-VOS B738 B737-8FE &gt; 18:55:03
+ 7C6D25 VH-VUF B738 B737-8FE 19:00:28
+ 7C4E1C VH-PPQ D328 328-110 &lt; 19:00:29 PPQ
+ 7C6A57 VH-VAH BE20 BE20 &lt; 19:02:17 AM312
+ 7C146C VH-EBI A332 A330-202 &lt; 19:03:09 QFA571
+ 7C15AF VH-EKH SF34 SF34 19:08:14
+ CDCF28 #ufo &gt; 19:09:59
+ 7C6C5A VH-VOS B738 B737-8FE 19:10:19
+ 7C802C VH-ZLQ SF34 340B &gt; 19:14:11
+ CDCF28 #ufo 19:16:37
+ 7C5B59 VH-SBV DH8C DH8C &gt; 19:19:43
+ 7C6599 #Australia &gt; 19:19:44
+ 7C6599 #Australia &lt; 19:24:47
+ 7C6C27 VH-VND A320 A320-232 19:26:22
+ 7C1470 VH-EBM A332 A330-202 &lt; 19:26:33 QFA481
+ 7C52FD VH-QOF DH8D DH8D 19:30:03
+ 7C5B59 VH-SBV DH8C DH8C &lt; 19:31:07
+ 7C6599 #Australia 19:33:38</pre>
+
+  </div>
+
+</article>
+
+
+      </section>
+
+    </div>
+
+    
+  </body>
+</html>

@@ -1,0 +1,558 @@
+<!-- <!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>2.2" ILI9340C TFT and the Raspberry Pi</title>
+  <meta name="description" content="Introduction">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4000/electronics/linux/2014/06/04/2-2-ili9340c-tft-and-the-raspberry-pi.html">
+  <link rel="alternate" type="application/rss+xml" title="Aaron Brown.net" href="http://localhost:4000/feed.xml">
+</head>
+
+
+  <body>
+
+    <header class="site-header">
+
+  <div class="wrapper">
+
+    <a class="site-title" href="/">Aaron Brown.net</a>
+
+    <nav class="site-nav">
+      <a href="#" class="menu-icon">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+
+      <div class="trigger">
+        
+          
+          <a class="page-link" href="/about.html">About</a>
+          
+        
+          
+          <a class="page-link" href="/academic.html">Academic</a>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+
+    <div class="page-content">
+      <div class="wrapper">
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">2.2" ILI9340C TFT and the Raspberry Pi</h1>
+    <p class="post-meta"><time datetime="2014-06-04T05:42:33+10:00" itemprop="datePublished">Jun 4, 2014</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">Aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <h2 id="introduction">Introduction</h2>
+
+<p>This page describes how I went about connecting a small 2.2” TFT display to the Raspberry Pi. This page is mainly for reference about what chip is in the display and what modules are required to make it work.<figure id="attachment_105" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg"><img class="size-medium wp-image-105" alt="X server running on the 2.2&quot; TFT in portrait mode." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;X server running on the 2.2” TFT in portrait mode.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+<h2 id="the-hardware">The hardware</h2>
+
+<p>The display is I purchases is a 2.2” Colour TFT with a resolution of 320x240. It is controlled with the ILI9340C LCD driver chip via the SPI bus and runs on 3.3v.  They can be found on <a href="http://www.ebay.com.au/sch/sis.html?_kw=2.2%22+Serial+TFT+SPI+LCD+Module+Display+240x320+Chip+ILI9340C+PCB+Adapter+SD+Card&amp;_id=281241345505">eBay</a> for a ~$6 AUD.</p>
+
+<!--more-->
+
+<p>This was then connected to the Raspberry using the GPIO header by making up a short adapter cable between the two. The pinouts I used are as follows:</p>
+
+<p>LCD PinRPI PinRPI Pin #</p>
+
+<table>
+  <tr>
+    <td>
+      BL_LED
+    </td>
+    
+    <td>
+      GPIO_18
+    </td>
+    
+    <td>
+      12
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      SCK
+    </td>
+    
+    <td>
+      SCLK
+    </td>
+    
+    <td>
+      23
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      MISO
+    </td>
+    
+    <td>
+      MISO
+    </td>
+    
+    <td>
+      21
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      MOSI
+    </td>
+    
+    <td>
+      MOSI
+    </td>
+    
+    <td>
+      19
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      CS
+    </td>
+    
+    <td>
+      CE0
+    </td>
+    
+    <td>
+      24
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      RST
+    </td>
+    
+    <td>
+      GPIO 25
+    </td>
+    
+    <td>
+      22
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      D/C
+    </td>
+    
+    <td>
+      GPIO 24
+    </td>
+    
+    <td>
+      18
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      Vin
+    </td>
+    
+    <td>
+      3.3V
+    </td>
+    
+    <td>
+      17
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      GND
+    </td>
+    
+    <td>
+      GND
+    </td>
+    
+    <td>
+      20
+    </td>
+  </tr>
+</table>
+
+<p>Giving a cable that looks something like this:<figure id="attachment_104" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg"><img class="size-medium wp-image-104" alt="26 way ribbon able cut ans soldered to the TFT." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;26 way ribbon cable cut and soldered to the TFT.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+<p> </p>
+
+<h2 id="the-software">The Software</h2>
+
+<p>There’s an excellent driver written by <a href="https://github.com/notro">Notro</a> and called FBTFT and can be downloaded from his repository here:  <a href="https://github.com/notro/fbtft">https://github.com/notro/fbtft</a></p>
+
+<p> </p>
+
+<h3 id="setup">Setup</h3>
+
+<p>Here’s how I setup mine. I can’t really take any credit for this, I just followed the instructions provided by <a href="http://gihub.com/notro/fbtft/">Notro</a> and choose the right module.</p>
+
+<p>Check the spi line is commented out</p>
+
+<pre>sudo nano /etc/modprobe.d/raspi-blacklist.conf</pre>
+
+<p>Install a the new kernel modules</p>
+
+<pre>sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
+sudo shutdown -r now</pre>
+
+<p>Load the modules, which in our case is adafruit22a</p>
+
+<pre>sudo modprobe fbtft_device name=adafruit22a</pre>
+
+<p> </p>
+
+<p>I then made it permanent by adding the following to /etc/modules</p>
+
+<pre>fbtft_device name=adafruit22a verbose=0</pre>
+
+<p>and the following to /boot/cmdline.txt</p>
+
+<pre>fbcon=map:10 fbcon=font:VGA8x8 fbcon=rotate:1</pre>
+
+<p>Then you should get something that looks like this:<figure id="attachment_105" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg"><img class="size-medium wp-image-105" alt="X server running on the 2.2&quot; TFT in portrait mode." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;X server running on the 2.2” TFT in portrait mode.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+  </div>
+
+</article>
+
+      </div>
+    </div>
+
+    <footer class="site-footer">
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Aaron Brown.net</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>Aaron Brown.net</li>
+          <li><a href="mailto:"></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        <ul class="social-media-list">
+          
+
+          
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p></p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+  </body>
+
+</html> -->
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+
+<!-- Begin Jekyll SEO tag v2.3.0 -->
+<title>2.2” ILI9340C TFT and the Raspberry Pi | Aaron Brown.net</title>
+<meta property="og:title" content="2.2” ILI9340C TFT and the Raspberry Pi" />
+<meta name="author" content="Aaron" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction" />
+<meta property="og:description" content="Introduction" />
+<link rel="canonical" href="http://localhost:4000/electronics/linux/2014/06/04/2-2-ili9340c-tft-and-the-raspberry-pi.html" />
+<meta property="og:url" content="http://localhost:4000/electronics/linux/2014/06/04/2-2-ili9340c-tft-and-the-raspberry-pi.html" />
+<meta property="og:site_name" content="Aaron Brown.net" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2014-06-04T05:42:33+10:00" />
+<script type="application/ld+json">
+{"name":null,"description":"Introduction","author":{"@type":"Person","name":"Aaron"},"@type":"BlogPosting","url":"http://localhost:4000/electronics/linux/2014/06/04/2-2-ili9340c-tft-and-the-raspberry-pi.html","publisher":null,"image":null,"headline":"2.2” ILI9340C TFT and the Raspberry Pi","dateModified":"2014-06-04T05:42:33+10:00","datePublished":"2014-06-04T05:42:33+10:00","sameAs":null,"mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/electronics/linux/2014/06/04/2-2-ili9340c-tft-and-the-raspberry-pi.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+    <script src="/assets/js/respond.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+    <link rel="stylesheet" href="/assets/css/ie.css">
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+  </head>
+  <body>
+      <div id="header">
+        <nav>
+          <li class="fork"><a href="">View On GitHub</a></li>
+          
+        </nav>
+      </div><!-- end header -->
+
+    <div class="wrapper">
+
+      <section>
+        <div id="title">
+          <h1>Aaron Brown.net</h1>
+          <p></p>
+          <hr>
+          <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></span>
+        </div>
+
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">2.2" ILI9340C TFT and the Raspberry Pi</h1>
+    <p class="post-meta"><time datetime="2014-06-04T05:42:33+10:00" itemprop="datePublished">Jun 4, 2014</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">Aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <h2 id="introduction">Introduction</h2>
+
+<p>This page describes how I went about connecting a small 2.2” TFT display to the Raspberry Pi. This page is mainly for reference about what chip is in the display and what modules are required to make it work.<figure id="attachment_105" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg"><img class="size-medium wp-image-105" alt="X server running on the 2.2&quot; TFT in portrait mode." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;X server running on the 2.2” TFT in portrait mode.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+<h2 id="the-hardware">The hardware</h2>
+
+<p>The display is I purchases is a 2.2” Colour TFT with a resolution of 320x240. It is controlled with the ILI9340C LCD driver chip via the SPI bus and runs on 3.3v.  They can be found on <a href="http://www.ebay.com.au/sch/sis.html?_kw=2.2%22+Serial+TFT+SPI+LCD+Module+Display+240x320+Chip+ILI9340C+PCB+Adapter+SD+Card&amp;_id=281241345505">eBay</a> for a ~$6 AUD.</p>
+
+<!--more-->
+
+<p>This was then connected to the Raspberry using the GPIO header by making up a short adapter cable between the two. The pinouts I used are as follows:</p>
+
+<p>LCD PinRPI PinRPI Pin #</p>
+
+<table>
+  <tr>
+    <td>
+      BL_LED
+    </td>
+    
+    <td>
+      GPIO_18
+    </td>
+    
+    <td>
+      12
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      SCK
+    </td>
+    
+    <td>
+      SCLK
+    </td>
+    
+    <td>
+      23
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      MISO
+    </td>
+    
+    <td>
+      MISO
+    </td>
+    
+    <td>
+      21
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      MOSI
+    </td>
+    
+    <td>
+      MOSI
+    </td>
+    
+    <td>
+      19
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      CS
+    </td>
+    
+    <td>
+      CE0
+    </td>
+    
+    <td>
+      24
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      RST
+    </td>
+    
+    <td>
+      GPIO 25
+    </td>
+    
+    <td>
+      22
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      D/C
+    </td>
+    
+    <td>
+      GPIO 24
+    </td>
+    
+    <td>
+      18
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      Vin
+    </td>
+    
+    <td>
+      3.3V
+    </td>
+    
+    <td>
+      17
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      GND
+    </td>
+    
+    <td>
+      GND
+    </td>
+    
+    <td>
+      20
+    </td>
+  </tr>
+</table>
+
+<p>Giving a cable that looks something like this:<figure id="attachment_104" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg"><img class="size-medium wp-image-104" alt="26 way ribbon able cut ans soldered to the TFT." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;26 way ribbon cable cut and soldered to the TFT.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+<p> </p>
+
+<h2 id="the-software">The Software</h2>
+
+<p>There’s an excellent driver written by <a href="https://github.com/notro">Notro</a> and called FBTFT and can be downloaded from his repository here:  <a href="https://github.com/notro/fbtft">https://github.com/notro/fbtft</a></p>
+
+<p> </p>
+
+<h3 id="setup">Setup</h3>
+
+<p>Here’s how I setup mine. I can’t really take any credit for this, I just followed the instructions provided by <a href="http://gihub.com/notro/fbtft/">Notro</a> and choose the right module.</p>
+
+<p>Check the spi line is commented out</p>
+
+<pre>sudo nano /etc/modprobe.d/raspi-blacklist.conf</pre>
+
+<p>Install a the new kernel modules</p>
+
+<pre>sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
+sudo shutdown -r now</pre>
+
+<p>Load the modules, which in our case is adafruit22a</p>
+
+<pre>sudo modprobe fbtft_device name=adafruit22a</pre>
+
+<p> </p>
+
+<p>I then made it permanent by adding the following to /etc/modules</p>
+
+<pre>fbtft_device name=adafruit22a verbose=0</pre>
+
+<p>and the following to /boot/cmdline.txt</p>
+
+<pre>fbcon=map:10 fbcon=font:VGA8x8 fbcon=rotate:1</pre>
+
+<p>Then you should get something that looks like this:<figure id="attachment_105" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg"><img class="size-medium wp-image-105" alt="X server running on the 2.2&quot; TFT in portrait mode." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;X server running on the 2.2” TFT in portrait mode.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+  </div>
+
+</article>
+
+
+      </section>
+
+    </div>
+
+    
+  </body>
+</html>

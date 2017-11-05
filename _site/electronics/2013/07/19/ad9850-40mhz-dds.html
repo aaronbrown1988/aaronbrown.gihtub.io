@@ -1,0 +1,414 @@
+<!-- <!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>AD9850 - 40MHZ DDS</title>
+  <meta name="description" content="I recently purchased a small DDS board from ebay for $5 for use in a future project, I’d also seen on the internet a frequency counting library for the ardui...">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4000/electronics/2013/07/19/ad9850-40mhz-dds.html">
+  <link rel="alternate" type="application/rss+xml" title="Aaron Brown.net" href="http://localhost:4000/feed.xml">
+</head>
+
+
+  <body>
+
+    <header class="site-header">
+
+  <div class="wrapper">
+
+    <a class="site-title" href="/">Aaron Brown.net</a>
+
+    <nav class="site-nav">
+      <a href="#" class="menu-icon">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+
+      <div class="trigger">
+        
+          
+          <a class="page-link" href="/about.html">About</a>
+          
+        
+          
+          <a class="page-link" href="/academic.html">Academic</a>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+
+    <div class="page-content">
+      <div class="wrapper">
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">AD9850 - 40MHZ DDS</h1>
+    <p class="post-meta"><time datetime="2013-07-19T09:15:27+10:00" itemprop="datePublished">Jul 19, 2013</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <p>I recently purchased a small DDS board from ebay for $5 for use in a future project, I’d also seen on the internet a frequency counting library for the arduino and thought this the perfect time put the two together, just to see how they both worked.</p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634.jpg"><img src="http://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-271x300.jpg" alt="" width="271" height="300" class="alignnone size-medium wp-image-172" srcset="https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-271x300.jpg 271w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-768x851.jpg 768w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-924x1024.jpg 924w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634.jpg 1468w" sizes="(max-width: 271px) 100vw, 271px" /></a></p>
+
+<p> </p>
+
+<!--more-->
+
+<p>The DDS takes a 40 bit configuration word, which sets both the frequency and the phase, this can either be clocked in serially, or a 5 8 but words. I opted for the serial option, though laziness of not wanting to connect a bunch more wires. The module I’d purchased has a slight discrepancy compared to the Analog Devices data sheet, on the board the analogue output is labelled as ZOUT and ZOUT2, rather than the IOUT and IOUTB.</p>
+
+<p>The frequency counting library is that of Martin Narwth, <a href="http://interface.khm.de/index.php/lab/experiments/arduino-frequency-counter-library/">http://interface.khm.de/index.php/lab/experiments/arduino-frequency-counter-library/</a>, although I first come across it through the frequency counter project of <a href="http://www.toddfun.com/2013/02/07/arduino-frequency-display-for-kenwood-ts-520s-hf-ham-radio-part-1/">Todd Harrison</a>.</p>
+
+<p>To initialize the DDS a single pulse on each of the RESET, W_CLK and FQ_UD pins is all that’s required before you can start clocking in your desired frequency.</p>
+
+<p>The first 4 bytes of the control word contain the frequency, with the last byte contain control bits and the phase, as i wasn’t terribly interested in the phase of the wave generated I just set this to 0 every time.</p>
+
+<p>The 4 bytes for the frequency are calculated as follows:</p>
+
+<p>fword = freq * 2^32/CLKIN</p>
+
+<p>Where CLKIN in this case is 125MHz</p>
+
+<p>I did notice that the accuracy of the frequency counter on the arduino varied wildly depending on the gate time used, the website for the library states that 10, 100, or a 1000 ms can be used, however I found this lead to the output being a factor of either 100 or 10 out if 10 and 100ms were used respectively, hence I went for the 1000ms gate time.</p>
+
+<p>When measuring the frequency being generated by the DDS I found the arduino consistently gave my 10,006Hz instead of the 10KHz I asked it to generate, although until I get access to a properly calibrated frequency generator I don’t know which is at fault.</p>
+
+<p>Here’s the sketch I used, it’s similar to the example provided with the frequency counter, with ust the DDS control added in:</p>
+
+<pre>#include &lt;FreqCounter.h&gt;
+#define pulseHigh(pin) {digitalWrite(pin, HIGH); digitalWrite(pin, LOW); }</pre>
+
+<pre>unsigned long frq;
+int cnt;
+int pinLed=13;
+int pinRESET=4;
+int pinFU=3;
+int pinWCLK=2;
+int pinD7=6;</pre>
+
+<pre>void sendFreq(double freq) {
+ int32_t f = freq * 4294967295/125000000;
+ for (int b=0; b&lt;4; b++, f&gt;&gt;=8) {
+ tfr_byte(f &amp; 0xFF);
+ }
+tfr_byte(0x000);
+pulseHigh(pinFU);
+}</pre>
+
+<pre>void tfr_byte(byte data) {
+ for (int i =0; i &lt; 8; i++, data &gt;&gt;=1) {
+ digitalWrite(pinD7, data &amp; 0x01);
+ pulseHigh(pinWCLK);
+ }
+}</pre>
+
+<pre>void init_dds() {
+ pinMode(pinRESET, OUTPUT); 
+ pinMode(pinFU, OUTPUT);
+ pinMode(pinWCLK, OUTPUT);
+ pinMode(pinD7, OUTPUT);
+
+ digitalWrite(pinRESET, LOW);
+ digitalWrite(pinWCLK, LOW);
+ digitalWrite(pinD7, LOW);
+ digitalWrite(pinFU, LOW);
+
+ pulseHigh(pinRESET);
+ pulseHigh(pinWCLK);
+ pulseHigh(pinFU);
+
+}</pre>
+
+<pre>void setup() {
+ pinMode(pinLed, OUTPUT);
+ init_dds();
+ Serial.begin(115200); // connect to the serial port
+ sendFreq(10000);
+ Serial.println("Frequency Counter");
+
+}</pre>
+
+<pre>void loop() {
+
+ // wait if any serial is going on
+ FreqCounter::f_comp=6; // Cal Value / Calibrate with professional Freq Counter
+ FreqCounter::start(1000); // 1000 ms Gate Time</pre>
+
+<pre>while (FreqCounter::f_ready == 0) 
+ //sendFreq(cnt);
+ delay(10);
+ frq=FreqCounter::f_freq;
+ Serial.print(cnt++);
+ Serial.print(" Freq: ");
+ Serial.println(frq);
+ delay(20);
+ digitalWrite(pinLed,!digitalRead(pinLed)); // blink Led</pre>
+
+<pre>}</pre>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+  </div>
+
+</article>
+
+      </div>
+    </div>
+
+    <footer class="site-footer">
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Aaron Brown.net</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>Aaron Brown.net</li>
+          <li><a href="mailto:"></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        <ul class="social-media-list">
+          
+
+          
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p></p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+  </body>
+
+</html> -->
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+
+<!-- Begin Jekyll SEO tag v2.3.0 -->
+<title>AD9850 - 40MHZ DDS | Aaron Brown.net</title>
+<meta property="og:title" content="AD9850 - 40MHZ DDS" />
+<meta name="author" content="aaron" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="I recently purchased a small DDS board from ebay for $5 for use in a future project, I’d also seen on the internet a frequency counting library for the arduino and thought this the perfect time put the two together, just to see how they both worked." />
+<meta property="og:description" content="I recently purchased a small DDS board from ebay for $5 for use in a future project, I’d also seen on the internet a frequency counting library for the arduino and thought this the perfect time put the two together, just to see how they both worked." />
+<link rel="canonical" href="http://localhost:4000/electronics/2013/07/19/ad9850-40mhz-dds.html" />
+<meta property="og:url" content="http://localhost:4000/electronics/2013/07/19/ad9850-40mhz-dds.html" />
+<meta property="og:site_name" content="Aaron Brown.net" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2013-07-19T09:15:27+10:00" />
+<script type="application/ld+json">
+{"name":null,"description":"I recently purchased a small DDS board from ebay for $5 for use in a future project, I’d also seen on the internet a frequency counting library for the arduino and thought this the perfect time put the two together, just to see how they both worked.","author":{"@type":"Person","name":"aaron"},"@type":"BlogPosting","url":"http://localhost:4000/electronics/2013/07/19/ad9850-40mhz-dds.html","publisher":null,"image":null,"headline":"AD9850 - 40MHZ DDS","dateModified":"2013-07-19T09:15:27+10:00","datePublished":"2013-07-19T09:15:27+10:00","sameAs":null,"mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/electronics/2013/07/19/ad9850-40mhz-dds.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+    <script src="/assets/js/respond.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+    <link rel="stylesheet" href="/assets/css/ie.css">
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+  </head>
+  <body>
+      <div id="header">
+        <nav>
+          <li class="fork"><a href="">View On GitHub</a></li>
+          
+        </nav>
+      </div><!-- end header -->
+
+    <div class="wrapper">
+
+      <section>
+        <div id="title">
+          <h1>Aaron Brown.net</h1>
+          <p></p>
+          <hr>
+          <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></span>
+        </div>
+
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">AD9850 - 40MHZ DDS</h1>
+    <p class="post-meta"><time datetime="2013-07-19T09:15:27+10:00" itemprop="datePublished">Jul 19, 2013</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <p>I recently purchased a small DDS board from ebay for $5 for use in a future project, I’d also seen on the internet a frequency counting library for the arduino and thought this the perfect time put the two together, just to see how they both worked.</p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634.jpg"><img src="http://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-271x300.jpg" alt="" width="271" height="300" class="alignnone size-medium wp-image-172" srcset="https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-271x300.jpg 271w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-768x851.jpg 768w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-924x1024.jpg 924w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634.jpg 1468w" sizes="(max-width: 271px) 100vw, 271px" /></a></p>
+
+<p> </p>
+
+<!--more-->
+
+<p>The DDS takes a 40 bit configuration word, which sets both the frequency and the phase, this can either be clocked in serially, or a 5 8 but words. I opted for the serial option, though laziness of not wanting to connect a bunch more wires. The module I’d purchased has a slight discrepancy compared to the Analog Devices data sheet, on the board the analogue output is labelled as ZOUT and ZOUT2, rather than the IOUT and IOUTB.</p>
+
+<p>The frequency counting library is that of Martin Narwth, <a href="http://interface.khm.de/index.php/lab/experiments/arduino-frequency-counter-library/">http://interface.khm.de/index.php/lab/experiments/arduino-frequency-counter-library/</a>, although I first come across it through the frequency counter project of <a href="http://www.toddfun.com/2013/02/07/arduino-frequency-display-for-kenwood-ts-520s-hf-ham-radio-part-1/">Todd Harrison</a>.</p>
+
+<p>To initialize the DDS a single pulse on each of the RESET, W_CLK and FQ_UD pins is all that’s required before you can start clocking in your desired frequency.</p>
+
+<p>The first 4 bytes of the control word contain the frequency, with the last byte contain control bits and the phase, as i wasn’t terribly interested in the phase of the wave generated I just set this to 0 every time.</p>
+
+<p>The 4 bytes for the frequency are calculated as follows:</p>
+
+<p>fword = freq * 2^32/CLKIN</p>
+
+<p>Where CLKIN in this case is 125MHz</p>
+
+<p>I did notice that the accuracy of the frequency counter on the arduino varied wildly depending on the gate time used, the website for the library states that 10, 100, or a 1000 ms can be used, however I found this lead to the output being a factor of either 100 or 10 out if 10 and 100ms were used respectively, hence I went for the 1000ms gate time.</p>
+
+<p>When measuring the frequency being generated by the DDS I found the arduino consistently gave my 10,006Hz instead of the 10KHz I asked it to generate, although until I get access to a properly calibrated frequency generator I don’t know which is at fault.</p>
+
+<p>Here’s the sketch I used, it’s similar to the example provided with the frequency counter, with ust the DDS control added in:</p>
+
+<pre>#include &lt;FreqCounter.h&gt;
+#define pulseHigh(pin) {digitalWrite(pin, HIGH); digitalWrite(pin, LOW); }</pre>
+
+<pre>unsigned long frq;
+int cnt;
+int pinLed=13;
+int pinRESET=4;
+int pinFU=3;
+int pinWCLK=2;
+int pinD7=6;</pre>
+
+<pre>void sendFreq(double freq) {
+ int32_t f = freq * 4294967295/125000000;
+ for (int b=0; b&lt;4; b++, f&gt;&gt;=8) {
+ tfr_byte(f &amp; 0xFF);
+ }
+tfr_byte(0x000);
+pulseHigh(pinFU);
+}</pre>
+
+<pre>void tfr_byte(byte data) {
+ for (int i =0; i &lt; 8; i++, data &gt;&gt;=1) {
+ digitalWrite(pinD7, data &amp; 0x01);
+ pulseHigh(pinWCLK);
+ }
+}</pre>
+
+<pre>void init_dds() {
+ pinMode(pinRESET, OUTPUT); 
+ pinMode(pinFU, OUTPUT);
+ pinMode(pinWCLK, OUTPUT);
+ pinMode(pinD7, OUTPUT);
+
+ digitalWrite(pinRESET, LOW);
+ digitalWrite(pinWCLK, LOW);
+ digitalWrite(pinD7, LOW);
+ digitalWrite(pinFU, LOW);
+
+ pulseHigh(pinRESET);
+ pulseHigh(pinWCLK);
+ pulseHigh(pinFU);
+
+}</pre>
+
+<pre>void setup() {
+ pinMode(pinLed, OUTPUT);
+ init_dds();
+ Serial.begin(115200); // connect to the serial port
+ sendFreq(10000);
+ Serial.println("Frequency Counter");
+
+}</pre>
+
+<pre>void loop() {
+
+ // wait if any serial is going on
+ FreqCounter::f_comp=6; // Cal Value / Calibrate with professional Freq Counter
+ FreqCounter::start(1000); // 1000 ms Gate Time</pre>
+
+<pre>while (FreqCounter::f_ready == 0) 
+ //sendFreq(cnt);
+ delay(10);
+ frq=FreqCounter::f_freq;
+ Serial.print(cnt++);
+ Serial.print(" Freq: ");
+ Serial.println(frq);
+ delay(20);
+ digitalWrite(pinLed,!digitalRead(pinLed)); // blink Led</pre>
+
+<pre>}</pre>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+<p> </p>
+
+  </div>
+
+</article>
+
+
+      </section>
+
+    </div>
+
+    
+  </body>
+</html>

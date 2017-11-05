@@ -1,0 +1,258 @@
+<!-- <!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Raspberry Pi B+ Review</title>
+  <meta name="description" content="Below is a review I wrote for the Geelong Radio and Electronics Society (VK3ANR) on the Raspberry Pi model B+ that was released earlier this year.">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4000/electronics/2014/09/03/raspberry-pi-b-review.html">
+  <link rel="alternate" type="application/rss+xml" title="Aaron Brown.net" href="http://localhost:4000/feed.xml">
+</head>
+
+
+  <body>
+
+    <header class="site-header">
+
+  <div class="wrapper">
+
+    <a class="site-title" href="/">Aaron Brown.net</a>
+
+    <nav class="site-nav">
+      <a href="#" class="menu-icon">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+
+      <div class="trigger">
+        
+          
+          <a class="page-link" href="/about.html">About</a>
+          
+        
+          
+          <a class="page-link" href="/academic.html">Academic</a>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+
+    <div class="page-content">
+      <div class="wrapper">
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">Raspberry Pi B+ Review</h1>
+    <p class="post-meta"><time datetime="2014-09-03T07:10:52+10:00" itemprop="datePublished">Sep 3, 2014</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <p>Below is a review I wrote for the <a href="http://vk3anr.club">Geelong Radio and Electronics Society (VK3ANR)</a> on the Raspberry Pi model B+ that was released earlier this year.</p>
+
+<p> </p>
+
+<p>2 years ago, the Raspberry Pi foundation, launched the original Raspberry Pi Model B, a 700MHz ARM processor with 256MB of ram, USB, ethernet, HDMI and a whole host of other I/O and pins for good measure all in the area of a credit card. Since there have been three other Raspberry Pi’s released: the cut-down model A, aimed at schools; the model B - version 2 which brought out more of the GPIO that was previously inaccessible and doubled the amount of RAM to 512MB, and the compute module for embedding in devices.</p>
+
+<!--more-->
+
+<p>Last month sees the advent of a second update to the model B, the model B+. The B+ comes with the notable change being the addition of two more USB ports and a slimmer form factor. All the connectors are aligned with board edges rather than the random overhanging shapes of the previous versions, see the picture below for a comparison between the two.<figure id="attachment_119" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small.jpg"><img class="size-medium wp-image-119" alt="Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm." src="http://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+<p>In addition to this, the low drop-out regulators of the previous version have been replaced with switch mode equivalents. This, according to the foundation, has reduced the power consumption by up to 1W[1] and should improve the Pi’s ability to handle lower quality power supplies. This is by far one of the more important changes, as anyone who has posted a query to a Raspberry Pi discussion board can tell you, the first suggestion was always “Get a better power supply”.</p>
+
+<p>Along with this, the GPIO header has been expanded to 40 pins from 28 in order to accommodate their new “shields” or HATs (Hardware Attached to the Top) as they’re being called[2]. These are proposed to work similar to the Capes on the Beaglebone, or Shields on the Arduino, in that they should be able to plug directly into the Pi and need minimal configuration. This is aided by the inclusion of two dedicated pins on the 40-pin GPIO connector which will be used for connecting an EPROM, containing the configuration required for that HAT. Further information regarding HATs and how to design them has been published to Foundation’s GitHub repository[3].</p>
+
+<p>Another change most will notice, is the move from the use of SD cards, to micro-SD cards. With the almost ubiquitous uptake of android smart phones, high capacity, high speed micro-SD cards can now be had for as little as $30[4], making them a cheaper alternative than full sized SD cards. More importantly in my opinion, is the move to a decent locking connector for the card, rather than the friction fit one used on all previous models. This prevents the card from being bumped, knocked, or just plain falling out. This also adds to the more professional finish to the B+, as it no longer protrudes from the board edge.</p>
+
+<p>Finally the last change to mention is the move to put the audio and composite video on a single 4 pole headphone jack, and give the audio amplifier it’s own power supply. The choice of connector is a reasonable one with 4 pole jacks becoming more readily available, thanks again to phones. The addition of a separate power supply for the audio amplifier, should help with noise on the output, which could be a bonus to some who may be feeding the audio output into transmitters for digital modes or repeaters, although personally I’ll probably never notice.</p>
+
+<p>I’ve had the B+ for a little over a week now and it seems to be just as easy to use as it’s predecessors. I immediately copied the image directly from the original model B I had to hand and connected a 2.2” SPI TFT, noting that pin one is on the left hand edge . Much to my surprise it started first time with the X server displaying on the TFT as expected. Unfortunately none of the USB peripherals worked. It didn’t matter what was connected, WiFi, keyboard, mouse, serial adapter. None of them seemed to work, or power up for that matter. It appeared as though maybe there was some new way in which these were interfaced to the ARM processor, that the firmware I had wasn’t doing. A quick download and flash of a current SD-card image resolved the issue and everything worked like a charm.</p>
+
+<p>One thing that is often praised/mentioned about the new B+ is the increased current handling of the USB ports of the B+, with one video showing an external hard drive being run off it. I tried connecting the drive directly, and was unable to get the drive to function correctly, with it repeatedly spinning up, starting to read and failing, synonymous with too little current available. I have since learned that there is a new boot option which increases the maximum current that USB devices can draw to 1.2A from 600mA[5].</p>
+
+<p>I was able to reproduce a bug in the firmware which has been noted by others[6]: if the B+ is shut down from the command line using “sudo halt”, it can be woken up by touching, or getting near to pins 29 and 30 on the GPIO connector. This has since been patched, although this has yet to make it into the images on the website at the time of writing.</p>
+
+<p>Overall I would recommend the B+ over the old model B given there’s almost no difference in price and those extra USB ports are always welcome. The reduced power consumption and resilience to cheap power adapters is another welcome improvement. Although how much interference the switch-mode supplies produce is something beyond my ability to meaningfully quantify. However given my praise for it, I wouldn’t rush out and ditch my model B for a B+. This is due to it still having the same hardware with the same performance, so unless you need more GPIO/USB, I wouldn’t rush out to upgrade.</p>
+
+<ol>
+  <li><a href="http://www.raspberrypi.org/introducing-raspberry-pi-model-b-plus/">http://www.raspberrypi.org/introducing-raspberry-pi-model-b-plus/</a></li>
+  <li><a href="http://www.raspberrypi.org/forums/viewtopic.php?f=100&amp;t=82442"><span style="line-height: 1.5">http://www.raspberrypi.org/forums/viewtopic.php?f=100&amp;t=82442</span></a></li>
+  <li><a href="https://github.com/raspberrypi/hats"><span style="line-height: 1.5">https://github.com/raspberrypi/hats</span></a></li>
+  <li><a href="http://www.ebay.com.au/sch/i.html?_nkw=micro+sd+32gb&amp;_sop=12&amp;_frs=1"><span style="line-height: 1.5">http://www.ebay.com.au/sch/i.html?_nkw=micro+sd+32gb&amp;_sop=12&amp;_frs=1</span></a></li>
+  <li><a href="http://dumbpcs.blogspot.com.au/2014/07/getting-external-hdd-to-work-with.html"><span style="line-height: 1.5">http://dumbpcs.blogspot.com.au/2014/07/getting-external-hdd-to-work-with.html</span></a></li>
+  <li><a href="http://raspi.tv/2014/just-how-awesome-is-the-raspberry-pi-community-fixing-the-b-wont-shutdown-issue"><span style="line-height: 1.5">http://raspi.tv/2014/just-how-awesome-is-the-raspberry-pi-community-fixing-the-b-wont-shutdown-issue</span></a></li>
+</ol>
+
+  </div>
+
+</article>
+
+      </div>
+    </div>
+
+    <footer class="site-footer">
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Aaron Brown.net</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>Aaron Brown.net</li>
+          <li><a href="mailto:"></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        <ul class="social-media-list">
+          
+
+          
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p></p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+  </body>
+
+</html> -->
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+
+<!-- Begin Jekyll SEO tag v2.3.0 -->
+<title>Raspberry Pi B+ Review | Aaron Brown.net</title>
+<meta property="og:title" content="Raspberry Pi B+ Review" />
+<meta name="author" content="aaron" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Below is a review I wrote for the Geelong Radio and Electronics Society (VK3ANR) on the Raspberry Pi model B+ that was released earlier this year." />
+<meta property="og:description" content="Below is a review I wrote for the Geelong Radio and Electronics Society (VK3ANR) on the Raspberry Pi model B+ that was released earlier this year." />
+<link rel="canonical" href="http://localhost:4000/electronics/2014/09/03/raspberry-pi-b-review.html" />
+<meta property="og:url" content="http://localhost:4000/electronics/2014/09/03/raspberry-pi-b-review.html" />
+<meta property="og:site_name" content="Aaron Brown.net" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2014-09-03T07:10:52+10:00" />
+<script type="application/ld+json">
+{"name":null,"description":"Below is a review I wrote for the Geelong Radio and Electronics Society (VK3ANR) on the Raspberry Pi model B+ that was released earlier this year.","author":{"@type":"Person","name":"aaron"},"@type":"BlogPosting","url":"http://localhost:4000/electronics/2014/09/03/raspberry-pi-b-review.html","publisher":null,"image":null,"headline":"Raspberry Pi B+ Review","dateModified":"2014-09-03T07:10:52+10:00","datePublished":"2014-09-03T07:10:52+10:00","sameAs":null,"mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/electronics/2014/09/03/raspberry-pi-b-review.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+    <script src="/assets/js/respond.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+    <link rel="stylesheet" href="/assets/css/ie.css">
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+  </head>
+  <body>
+      <div id="header">
+        <nav>
+          <li class="fork"><a href="">View On GitHub</a></li>
+          
+        </nav>
+      </div><!-- end header -->
+
+    <div class="wrapper">
+
+      <section>
+        <div id="title">
+          <h1>Aaron Brown.net</h1>
+          <p></p>
+          <hr>
+          <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></span>
+        </div>
+
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">Raspberry Pi B+ Review</h1>
+    <p class="post-meta"><time datetime="2014-09-03T07:10:52+10:00" itemprop="datePublished">Sep 3, 2014</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <p>Below is a review I wrote for the <a href="http://vk3anr.club">Geelong Radio and Electronics Society (VK3ANR)</a> on the Raspberry Pi model B+ that was released earlier this year.</p>
+
+<p> </p>
+
+<p>2 years ago, the Raspberry Pi foundation, launched the original Raspberry Pi Model B, a 700MHz ARM processor with 256MB of ram, USB, ethernet, HDMI and a whole host of other I/O and pins for good measure all in the area of a credit card. Since there have been three other Raspberry Pi’s released: the cut-down model A, aimed at schools; the model B - version 2 which brought out more of the GPIO that was previously inaccessible and doubled the amount of RAM to 512MB, and the compute module for embedding in devices.</p>
+
+<!--more-->
+
+<p>Last month sees the advent of a second update to the model B, the model B+. The B+ comes with the notable change being the addition of two more USB ports and a slimmer form factor. All the connectors are aligned with board edges rather than the random overhanging shapes of the previous versions, see the picture below for a comparison between the two.<figure id="attachment_119" style="width: 300px" class="wp-caption alignnone"></figure></p>
+
+<p><a href="http://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small.jpg"><img class="size-medium wp-image-119" alt="Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm." src="http://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" /></a>&lt;figcaption class="wp-caption-text"&gt;Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm.&lt;/figcaption&gt;&lt;/figure&gt;</p>
+
+<p>In addition to this, the low drop-out regulators of the previous version have been replaced with switch mode equivalents. This, according to the foundation, has reduced the power consumption by up to 1W[1] and should improve the Pi’s ability to handle lower quality power supplies. This is by far one of the more important changes, as anyone who has posted a query to a Raspberry Pi discussion board can tell you, the first suggestion was always “Get a better power supply”.</p>
+
+<p>Along with this, the GPIO header has been expanded to 40 pins from 28 in order to accommodate their new “shields” or HATs (Hardware Attached to the Top) as they’re being called[2]. These are proposed to work similar to the Capes on the Beaglebone, or Shields on the Arduino, in that they should be able to plug directly into the Pi and need minimal configuration. This is aided by the inclusion of two dedicated pins on the 40-pin GPIO connector which will be used for connecting an EPROM, containing the configuration required for that HAT. Further information regarding HATs and how to design them has been published to Foundation’s GitHub repository[3].</p>
+
+<p>Another change most will notice, is the move from the use of SD cards, to micro-SD cards. With the almost ubiquitous uptake of android smart phones, high capacity, high speed micro-SD cards can now be had for as little as $30[4], making them a cheaper alternative than full sized SD cards. More importantly in my opinion, is the move to a decent locking connector for the card, rather than the friction fit one used on all previous models. This prevents the card from being bumped, knocked, or just plain falling out. This also adds to the more professional finish to the B+, as it no longer protrudes from the board edge.</p>
+
+<p>Finally the last change to mention is the move to put the audio and composite video on a single 4 pole headphone jack, and give the audio amplifier it’s own power supply. The choice of connector is a reasonable one with 4 pole jacks becoming more readily available, thanks again to phones. The addition of a separate power supply for the audio amplifier, should help with noise on the output, which could be a bonus to some who may be feeding the audio output into transmitters for digital modes or repeaters, although personally I’ll probably never notice.</p>
+
+<p>I’ve had the B+ for a little over a week now and it seems to be just as easy to use as it’s predecessors. I immediately copied the image directly from the original model B I had to hand and connected a 2.2” SPI TFT, noting that pin one is on the left hand edge . Much to my surprise it started first time with the X server displaying on the TFT as expected. Unfortunately none of the USB peripherals worked. It didn’t matter what was connected, WiFi, keyboard, mouse, serial adapter. None of them seemed to work, or power up for that matter. It appeared as though maybe there was some new way in which these were interfaced to the ARM processor, that the firmware I had wasn’t doing. A quick download and flash of a current SD-card image resolved the issue and everything worked like a charm.</p>
+
+<p>One thing that is often praised/mentioned about the new B+ is the increased current handling of the USB ports of the B+, with one video showing an external hard drive being run off it. I tried connecting the drive directly, and was unable to get the drive to function correctly, with it repeatedly spinning up, starting to read and failing, synonymous with too little current available. I have since learned that there is a new boot option which increases the maximum current that USB devices can draw to 1.2A from 600mA[5].</p>
+
+<p>I was able to reproduce a bug in the firmware which has been noted by others[6]: if the B+ is shut down from the command line using “sudo halt”, it can be woken up by touching, or getting near to pins 29 and 30 on the GPIO connector. This has since been patched, although this has yet to make it into the images on the website at the time of writing.</p>
+
+<p>Overall I would recommend the B+ over the old model B given there’s almost no difference in price and those extra USB ports are always welcome. The reduced power consumption and resilience to cheap power adapters is another welcome improvement. Although how much interference the switch-mode supplies produce is something beyond my ability to meaningfully quantify. However given my praise for it, I wouldn’t rush out and ditch my model B for a B+. This is due to it still having the same hardware with the same performance, so unless you need more GPIO/USB, I wouldn’t rush out to upgrade.</p>
+
+<ol>
+  <li><a href="http://www.raspberrypi.org/introducing-raspberry-pi-model-b-plus/">http://www.raspberrypi.org/introducing-raspberry-pi-model-b-plus/</a></li>
+  <li><a href="http://www.raspberrypi.org/forums/viewtopic.php?f=100&amp;t=82442"><span style="line-height: 1.5">http://www.raspberrypi.org/forums/viewtopic.php?f=100&amp;t=82442</span></a></li>
+  <li><a href="https://github.com/raspberrypi/hats"><span style="line-height: 1.5">https://github.com/raspberrypi/hats</span></a></li>
+  <li><a href="http://www.ebay.com.au/sch/i.html?_nkw=micro+sd+32gb&amp;_sop=12&amp;_frs=1"><span style="line-height: 1.5">http://www.ebay.com.au/sch/i.html?_nkw=micro+sd+32gb&amp;_sop=12&amp;_frs=1</span></a></li>
+  <li><a href="http://dumbpcs.blogspot.com.au/2014/07/getting-external-hdd-to-work-with.html"><span style="line-height: 1.5">http://dumbpcs.blogspot.com.au/2014/07/getting-external-hdd-to-work-with.html</span></a></li>
+  <li><a href="http://raspi.tv/2014/just-how-awesome-is-the-raspberry-pi-community-fixing-the-b-wont-shutdown-issue"><span style="line-height: 1.5">http://raspi.tv/2014/just-how-awesome-is-the-raspberry-pi-community-fixing-the-b-wont-shutdown-issue</span></a></li>
+</ol>
+
+  </div>
+
+</article>
+
+
+      </section>
+
+    </div>
+
+    
+  </body>
+</html>

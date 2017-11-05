@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Aaron Brown.net</title>
+    <description></description>
+    <link>http://localhost:4000/</link>
+    <atom:link href="http://localhost:4000/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Sun, 05 Nov 2017 22:22:38 +1100</pubDate>
+    <lastBuildDate>Sun, 05 Nov 2017 22:22:38 +1100</lastBuildDate>
+    <generator>Jekyll v3.6.2</generator>
+    
+      <item>
+        <title>Welcome to Jekyll!</title>
+        <description>&lt;p&gt;You’ll find this post in your &lt;code class=&quot;highlighter-rouge&quot;&gt;_posts&lt;/code&gt; directory. Go ahead and edit it and re-build the site to see your changes. You can rebuild the site in many different ways, but the most common way is to run &lt;code class=&quot;highlighter-rouge&quot;&gt;jekyll serve&lt;/code&gt;, which launches a web server and auto-regenerates your site when a file is updated.&lt;/p&gt;
+
+&lt;p&gt;To add new posts, simply add a file in the &lt;code class=&quot;highlighter-rouge&quot;&gt;_posts&lt;/code&gt; directory that follows the convention &lt;code class=&quot;highlighter-rouge&quot;&gt;YYYY-MM-DD-name-of-post.ext&lt;/code&gt; and includes the necessary front matter. Take a look at the source for this post to get an idea about how it works.&lt;/p&gt;
+
+&lt;p&gt;Jekyll also offers powerful support for code snippets:&lt;/p&gt;
+
+&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-ruby&quot; data-lang=&quot;ruby&quot;&gt;&lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;print_hi&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;name&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+  &lt;span class=&quot;nb&quot;&gt;puts&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;Hi, &lt;/span&gt;&lt;span class=&quot;si&quot;&gt;#{&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;name&lt;/span&gt;&lt;span class=&quot;si&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;
+&lt;span class=&quot;k&quot;&gt;end&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;print_hi&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;'Tom'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;c1&quot;&gt;#=&amp;gt; prints 'Hi, Tom' to STDOUT.&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+
+&lt;p&gt;Check out the &lt;a href=&quot;http://jekyllrb.com/docs/home&quot;&gt;Jekyll docs&lt;/a&gt; for more info on how to get the most out of Jekyll. File all bugs/feature requests at &lt;a href=&quot;https://github.com/jekyll/jekyll&quot;&gt;Jekyll’s GitHub repo&lt;/a&gt;. If you have questions, you can ask them on &lt;a href=&quot;https://talk.jekyllrb.com/&quot;&gt;Jekyll Talk&lt;/a&gt;.&lt;/p&gt;
+
+</description>
+        <pubDate>Sun, 05 Nov 2017 21:55:01 +1100</pubDate>
+        <link>http://localhost:4000/jekyll/update/2017/11/05/welcome-to-jekyll.html</link>
+        <guid isPermaLink="true">http://localhost:4000/jekyll/update/2017/11/05/welcome-to-jekyll.html</guid>
+        
+        
+        <category>jekyll</category>
+        
+        <category>update</category>
+        
+      </item>
+    
+      <item>
+        <title>DSD and the Rapsberry Pi</title>
+        <description>&lt;p&gt;&lt;em&gt;This is a work in progress, and as such is more a journal of things that didn’t work&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;I got DSD+ compiled without any issues, just following the instructions as George M1GEO did, however I did run into a couple of issues trying to decode anything and have been unsuccessful as of yet.&lt;/p&gt;
+
+&lt;p&gt;The first was an error “Fatal unable to get cpu freq from /proc/cpuinfo” when running ‘dsd -a’ to list the audio devices attached. I tracked this back to being a problem/bug/feature of the jack package, which is resolved in JACK2. Building and installing that following the instructions here:&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://theredbalcktree.wordpress.com/2014/08/10/fatal-cannot-locate -cpu-mhz-in-proccpuinfo/&quot;&gt;http://theredbalcktree.wordpress.com/2014/08/10/fatal-cannot-locate -cpu-mhz-in-proccpuinfo/&lt;/a&gt;&lt;/p&gt;
+
+&lt;p&gt;There is a JACK2 package in the raspbian repositories which I also installed for good measure, but found that the portaudio19-dev package will complain about it, but if you’ve already got dsd built you can ignore portaudio19-dev (the actual library is in the libportaudio0 or libportaudio2 package).&lt;/p&gt;
+
+&lt;p&gt;As an aside, this should also have fixed wspr, fldigi and anything else that uses portaudio.&lt;/p&gt;
+
+&lt;p&gt;This is where I ran into my next hurdle, dsd tries to open the soundcard at 48K, which the cheap Chinese usb sound card I was using didn’t support so the program ungracefully segfaults, spitting vast quantities of errors to the screen. I did bodge round this by creating an upsampling virtual device, which did at least run. But as you’d expect nothing would decode given the limited bandwidth.&lt;/p&gt;
+
+&lt;p&gt;George reports that using 96K worked better for him, and he has a trick for making it work which escapes me atm.&lt;/p&gt;
+
+&lt;p&gt;Undeterred by this, I next tried to use an rtl sdr as the receiver rather than the ft857 I had been using before. This however proved to be unsuccessful. However I will detail how I attempted it and you may find it of some use.&lt;/p&gt;
+
+&lt;p&gt;From the dsd wiki it outlines that you can pass it raw data via STDIN rather than using an audio device, and the format happens to be compatible with that written by rtl_fm to std out. I should therefore be able to do the following:&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;rtl_fm -F 145.150M -s 48K -M fm&lt;/td&gt;
+      &lt;td&gt;dsd -i - -o pa:0&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;and this should decode any dstar on 145.150 MHz, however I was never successful at decoding either the two local repeaters VK3RWN and VK3RMM, or a local transmission. I believe the problem to be with the audio level output from rtl_fm. Playing it back it is significantly lower than the volume of the noise, however there are no options to adjust this. There is a tuner gain option for rtl_fm however none of the values I tried 1 to 10K had any effect.&lt;/p&gt;
+
+&lt;p&gt;I would suggest maybe if your going to go down the rtl sdr route to use something like gqrx to demodulate the fm and raise the level before presenting it to dsd. However I haven’t had a chance to do so.&lt;/p&gt;
+</description>
+        <pubDate>Sat, 03 Jan 2015 23:17:45 +1100</pubDate>
+        <link>http://localhost:4000/uncategorized/2015/01/03/dsd-and-the-rapsberry-pi.html</link>
+        <guid isPermaLink="true">http://localhost:4000/uncategorized/2015/01/03/dsd-and-the-rapsberry-pi.html</guid>
+        
+        <category>hamradio</category>
+        
+        <category>Linux</category>
+        
+        <category>rpi</category>
+        
+        
+        <category>Uncategorized</category>
+        
+      </item>
+    
+      <item>
+        <title>Linux and Amateur Radio</title>
+        <description>&lt;p&gt;A few weeks ago I gave a talk at the Geelong Radio and Electronics society (http://qrz.com/VK3ANR) about the history of the Linux operating system and some the applications relate to amateur radio. In this short article, I aim to follow up on that talk and address some of the feedback I’ve received from the members by presenting some of the applications mentioned and how they can be installed.&lt;/p&gt;
+
+&lt;p&gt;Most of the instructions here should work for those using a Raspberry Pi, although some packages may require additional repositories in this instance. I’m personally am writing this using Linux Mint as my distribution and inspiration, although most things will transfer directly to Ubuntu and it’s many derivatives.&lt;/p&gt;
+
+&lt;p&gt;The slides from that presentation are available &lt;a href=&quot;https://docs.google.com/presentation/d/1KDm354er4l4GJMITyhIgemSn5nz9kBjO9yFU96FXpY8/edit?usp=sharing&quot; title=&quot;Goole docs - Linux presentation&quot;&gt;here&lt;/a&gt;&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;One of the questions I’ve been asked since the presentation is, &lt;em&gt;“How do I find  amateur radio applications?”/”I could only find one or two programs “.&lt;/em&gt; These are both very valid questions, and the answer is that the default software store somewhat fails amateurs in this instance.  For instance here is a screenshot from the Linux Mint’s default package manager which is somewhat typical:&lt;/p&gt;
+
+&lt;p&gt;&lt;a style=&quot;font-weight: bold;line-height: 1.5&quot; href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/11/software-manager.png&quot;&gt;&lt;img class=&quot;size-medium wp-image-128&quot; alt=&quot;Typical Linux software Manager&quot; src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/11/software-manager-300x247.png&quot; width=&quot;300&quot; height=&quot;247&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2014/11/software-manager-300x247.png 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/11/software-manager.png 806w&quot; sizes=&quot;(max-width: 300px) 100vw, 300px&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+
+&lt;dl class=&quot;wp-caption alignnone&quot; id=&quot;attachment_128&quot; style=&quot;width: 310px&quot;&gt;
+  &lt;dd class=&quot;wp-caption-dd&quot;&gt;
+    Typical Linux software Manager
+  &lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;p&gt;&lt;span style=&quot;line-height: 1.5&quot;&gt;Here it isn’t obvious under which heading one would find applications suitable for use with amateur radio. One of my preferred package mangers for just browsing the list to find things is &lt;em&gt;Synaptic. &lt;/em&gt;Synaptic is a slightly older package manager, with less graphical buttons, but for our purposes it has a distinct advantage in that it groups all (well most) amateur radio radio applications into one place.  Synaptic can be install through your default package manager (the one above)  or opening a terminal and entering the following command:&lt;/span&gt;&lt;/p&gt;
+
+&lt;pre&gt;&lt;span style=&quot;line-height: 1.5&quot;&gt;sudo apt-get install synaptic&lt;/span&gt;&lt;/pre&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt;Once it’s installed, it can be found under the System or Administration menus and running it will present an window like this:&lt;figure id=&quot;attachment_130&quot; style=&quot;width: 300px&quot; class=&quot;wp-caption alignnone&quot;&gt;&lt;/figure&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/11/synaptic.png&quot;&gt;&lt;img class=&quot;size-medium wp-image-130&quot; alt=&quot;Default view of the synaptic Package manger&quot; src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/11/synaptic-300x216.png&quot; width=&quot;300&quot; height=&quot;216&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2014/11/synaptic-300x216.png 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/11/synaptic.png 984w&quot; sizes=&quot;(max-width: 300px) 100vw, 300px&quot; /&gt;&lt;/a&gt;&amp;lt;figcaption class=&quot;wp-caption-text&quot;&amp;gt;Default view of the synaptic Package manger&amp;lt;/figcaption&amp;gt;&amp;lt;/figure&amp;gt;&lt;/p&gt;
+
+&lt;p&gt;In this view we have categories of the different packages listed on the left panel, with a list of packages on the right and a short description of each package listed in the panel just below that.  In this view we can see that we are currently browsing the ‘Amateur Radio’ category, in which we have selected the ‘twclock’ (just off screen).   Some good categories to look in are ‘Amateur Radio’ ‘Electronics’  and maybe  ’Embedded Devices’ if your interested in ARM development.  For our purposes there are little difference between those marked as ‘Contrib’ and ‘Non-free’,  as these relate to who maintains the package and the openness of the license respectively. For instance  the schematic capture software Eagle  is in Electronics (non-Free) as it has a component you  pay for.&lt;/p&gt;
+
+&lt;p&gt;To install the package of interest, click the check box to the left of the package name, and select mark for installation. That line will then turn green and the check box will be filled.  If you change your mind you can simply click the check box and select ‘unmark’. This can be done for any number of packages and the packages will be installed once you click the apply button in the upper left of window.&lt;/p&gt;
+
+&lt;p&gt;The different color checkboxes indicate the status of a package with: not installed packages in white, installed in green, marked for installation with a tick, marked for removal in orange or red.&lt;/p&gt;
+
+&lt;p&gt;One thing that you can also do is search using the box in the upper right hand corner. By default this will search through all of the package names and descriptions within the selected category for the text you have entered. If you are unsure of which category the package you are after is in, then the ‘All’ category can be used to search the name and description of every available package.&lt;/p&gt;
+
+&lt;p&gt;Hopefully this will help people have a browse of the software that’s available for linux. Below is a short description of individual applications mentioned in the presentation and how to install them. Leave any comments or feedback below and if I get enough I’ll consider putting together a series of articles on different topics.&lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;h2 id=&quot;individual-applications&quot;&gt;Individual Applications&lt;/h2&gt;
+
+&lt;p&gt;Here I’ll list a few of the application mentioned in the talk and  how to install them.&lt;/p&gt;
+
+&lt;h3 id=&quot;fldigi&quot;&gt;FLDIGI&lt;/h3&gt;
+
+&lt;p&gt;Fldigi is one of the go to tools for experimenting with digital modes. It can decode everything from MORSE code to RTTY to PSK31.  Installation is as simple as searching for the package fldigi  in the package manager or opening a terminal and running:&lt;/p&gt;
+
+&lt;pre&gt;sudo apt-get install fldigi&lt;/pre&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;h3 id=&quot;chirp&quot;&gt;CHIRP&lt;/h3&gt;
+
+&lt;p&gt;CHIRP is a program for programming radios, and supports a wide variety of transceivers. It can be used to for backing up the memories that are already programmed into a radio, as well as cloning them from one radio to another.&lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;pre&gt;sudo apt-get install chirp&lt;/pre&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;h2 id=&quot;gqrx&quot;&gt;GQRX&lt;/h2&gt;
+
+&lt;p&gt;GQRX is a software defined radio receiver that can be used with the RTL-SDR dongle and can be thought of as being functionally equivalent to SDR# or HDSDR on windows. If your running Ubuntu it can be installed by searching for the ‘gqrx-sdr’ package or running the following in a terminal:&lt;/p&gt;
+
+&lt;pre&gt;sudo apt-get install gqrx&lt;/pre&gt;
+
+&lt;p&gt; &lt;/p&gt;
+</description>
+        <pubDate>Mon, 03 Nov 2014 01:09:58 +1100</pubDate>
+        <link>http://localhost:4000/linux/2014/11/03/linux-and-amateur-radio.html</link>
+        <guid isPermaLink="true">http://localhost:4000/linux/2014/11/03/linux-and-amateur-radio.html</guid>
+        
+        <category>hamradio</category>
+        
+        <category>Linux</category>
+        
+        <category>Opinion</category>
+        
+        <category>Ubuntu</category>
+        
+        
+        <category>Linux</category>
+        
+      </item>
+    
+      <item>
+        <title>Raspberry Pi B+ Review</title>
+        <description>&lt;p&gt;Below is a review I wrote for the &lt;a href=&quot;http://vk3anr.club&quot;&gt;Geelong Radio and Electronics Society (VK3ANR)&lt;/a&gt; on the Raspberry Pi model B+ that was released earlier this year.&lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt;2 years ago, the Raspberry Pi foundation, launched the original Raspberry Pi Model B, a 700MHz ARM processor with 256MB of ram, USB, ethernet, HDMI and a whole host of other I/O and pins for good measure all in the area of a credit card. Since there have been three other Raspberry Pi’s released: the cut-down model A, aimed at schools; the model B - version 2 which brought out more of the GPIO that was previously inaccessible and doubled the amount of RAM to 512MB, and the compute module for embedding in devices.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;Last month sees the advent of a second update to the model B, the model B+. The B+ comes with the notable change being the addition of two more USB ports and a slimmer form factor. All the connectors are aligned with board edges rather than the random overhanging shapes of the previous versions, see the picture below for a comparison between the two.&lt;figure id=&quot;attachment_119&quot; style=&quot;width: 300px&quot; class=&quot;wp-caption alignnone&quot;&gt;&lt;/figure&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small.jpg&quot;&gt;&lt;img class=&quot;size-medium wp-image-119&quot; alt=&quot;Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm.&quot; src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small-300x200.jpg&quot; width=&quot;300&quot; height=&quot;200&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/09/RPI_Comp_small.jpg 1024w&quot; sizes=&quot;(max-width: 300px) 100vw, 300px&quot; /&gt;&lt;/a&gt;&amp;lt;figcaption class=&quot;wp-caption-text&quot;&amp;gt;Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm.&amp;lt;/figcaption&amp;gt;&amp;lt;/figure&amp;gt;&lt;/p&gt;
+
+&lt;p&gt;In addition to this, the low drop-out regulators of the previous version have been replaced with switch mode equivalents. This, according to the foundation, has reduced the power consumption by up to 1W[1] and should improve the Pi’s ability to handle lower quality power supplies. This is by far one of the more important changes, as anyone who has posted a query to a Raspberry Pi discussion board can tell you, the first suggestion was always “Get a better power supply”.&lt;/p&gt;
+
+&lt;p&gt;Along with this, the GPIO header has been expanded to 40 pins from 28 in order to accommodate their new “shields” or HATs (Hardware Attached to the Top) as they’re being called[2]. These are proposed to work similar to the Capes on the Beaglebone, or Shields on the Arduino, in that they should be able to plug directly into the Pi and need minimal configuration. This is aided by the inclusion of two dedicated pins on the 40-pin GPIO connector which will be used for connecting an EPROM, containing the configuration required for that HAT. Further information regarding HATs and how to design them has been published to Foundation’s GitHub repository[3].&lt;/p&gt;
+
+&lt;p&gt;Another change most will notice, is the move from the use of SD cards, to micro-SD cards. With the almost ubiquitous uptake of android smart phones, high capacity, high speed micro-SD cards can now be had for as little as $30[4], making them a cheaper alternative than full sized SD cards. More importantly in my opinion, is the move to a decent locking connector for the card, rather than the friction fit one used on all previous models. This prevents the card from being bumped, knocked, or just plain falling out. This also adds to the more professional finish to the B+, as it no longer protrudes from the board edge.&lt;/p&gt;
+
+&lt;p&gt;Finally the last change to mention is the move to put the audio and composite video on a single 4 pole headphone jack, and give the audio amplifier it’s own power supply. The choice of connector is a reasonable one with 4 pole jacks becoming more readily available, thanks again to phones. The addition of a separate power supply for the audio amplifier, should help with noise on the output, which could be a bonus to some who may be feeding the audio output into transmitters for digital modes or repeaters, although personally I’ll probably never notice.&lt;/p&gt;
+
+&lt;p&gt;I’ve had the B+ for a little over a week now and it seems to be just as easy to use as it’s predecessors. I immediately copied the image directly from the original model B I had to hand and connected a 2.2” SPI TFT, noting that pin one is on the left hand edge . Much to my surprise it started first time with the X server displaying on the TFT as expected. Unfortunately none of the USB peripherals worked. It didn’t matter what was connected, WiFi, keyboard, mouse, serial adapter. None of them seemed to work, or power up for that matter. It appeared as though maybe there was some new way in which these were interfaced to the ARM processor, that the firmware I had wasn’t doing. A quick download and flash of a current SD-card image resolved the issue and everything worked like a charm.&lt;/p&gt;
+
+&lt;p&gt;One thing that is often praised/mentioned about the new B+ is the increased current handling of the USB ports of the B+, with one video showing an external hard drive being run off it. I tried connecting the drive directly, and was unable to get the drive to function correctly, with it repeatedly spinning up, starting to read and failing, synonymous with too little current available. I have since learned that there is a new boot option which increases the maximum current that USB devices can draw to 1.2A from 600mA[5].&lt;/p&gt;
+
+&lt;p&gt;I was able to reproduce a bug in the firmware which has been noted by others[6]: if the B+ is shut down from the command line using “sudo halt”, it can be woken up by touching, or getting near to pins 29 and 30 on the GPIO connector. This has since been patched, although this has yet to make it into the images on the website at the time of writing.&lt;/p&gt;
+
+&lt;p&gt;Overall I would recommend the B+ over the old model B given there’s almost no difference in price and those extra USB ports are always welcome. The reduced power consumption and resilience to cheap power adapters is another welcome improvement. Although how much interference the switch-mode supplies produce is something beyond my ability to meaningfully quantify. However given my praise for it, I wouldn’t rush out and ditch my model B for a B+. This is due to it still having the same hardware with the same performance, so unless you need more GPIO/USB, I wouldn’t rush out to upgrade.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;a href=&quot;http://www.raspberrypi.org/introducing-raspberry-pi-model-b-plus/&quot;&gt;http://www.raspberrypi.org/introducing-raspberry-pi-model-b-plus/&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;http://www.raspberrypi.org/forums/viewtopic.php?f=100&amp;amp;t=82442&quot;&gt;&lt;span style=&quot;line-height: 1.5&quot;&gt;http://www.raspberrypi.org/forums/viewtopic.php?f=100&amp;amp;t=82442&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://github.com/raspberrypi/hats&quot;&gt;&lt;span style=&quot;line-height: 1.5&quot;&gt;https://github.com/raspberrypi/hats&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;http://www.ebay.com.au/sch/i.html?_nkw=micro+sd+32gb&amp;amp;_sop=12&amp;amp;_frs=1&quot;&gt;&lt;span style=&quot;line-height: 1.5&quot;&gt;http://www.ebay.com.au/sch/i.html?_nkw=micro+sd+32gb&amp;amp;_sop=12&amp;amp;_frs=1&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;http://dumbpcs.blogspot.com.au/2014/07/getting-external-hdd-to-work-with.html&quot;&gt;&lt;span style=&quot;line-height: 1.5&quot;&gt;http://dumbpcs.blogspot.com.au/2014/07/getting-external-hdd-to-work-with.html&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;http://raspi.tv/2014/just-how-awesome-is-the-raspberry-pi-community-fixing-the-b-wont-shutdown-issue&quot;&gt;&lt;span style=&quot;line-height: 1.5&quot;&gt;http://raspi.tv/2014/just-how-awesome-is-the-raspberry-pi-community-fixing-the-b-wont-shutdown-issue&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+</description>
+        <pubDate>Wed, 03 Sep 2014 07:10:52 +1000</pubDate>
+        <link>http://localhost:4000/electronics/2014/09/03/raspberry-pi-b-review.html</link>
+        <guid isPermaLink="true">http://localhost:4000/electronics/2014/09/03/raspberry-pi-b-review.html</guid>
+        
+        <category>Opinion</category>
+        
+        <category>Raspberry Pi</category>
+        
+        <category>Review</category>
+        
+        <category>rpi</category>
+        
+        
+        <category>Electronics</category>
+        
+      </item>
+    
+      <item>
+        <title>2.2&quot; ILI9340C TFT and the Raspberry Pi</title>
+        <description>&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+
+&lt;p&gt;This page describes how I went about connecting a small 2.2” TFT display to the Raspberry Pi. This page is mainly for reference about what chip is in the display and what modules are required to make it work.&lt;figure id=&quot;attachment_105&quot; style=&quot;width: 300px&quot; class=&quot;wp-caption alignnone&quot;&gt;&lt;/figure&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg&quot;&gt;&lt;img class=&quot;size-medium wp-image-105&quot; alt=&quot;X server running on the 2.2&amp;quot; TFT in portrait mode.&quot; src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg&quot; width=&quot;300&quot; height=&quot;200&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w&quot; sizes=&quot;(max-width: 300px) 100vw, 300px&quot; /&gt;&lt;/a&gt;&amp;lt;figcaption class=&quot;wp-caption-text&quot;&amp;gt;X server running on the 2.2” TFT in portrait mode.&amp;lt;/figcaption&amp;gt;&amp;lt;/figure&amp;gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;the-hardware&quot;&gt;The hardware&lt;/h2&gt;
+
+&lt;p&gt;The display is I purchases is a 2.2” Colour TFT with a resolution of 320x240. It is controlled with the ILI9340C LCD driver chip via the SPI bus and runs on 3.3v.  They can be found on &lt;a href=&quot;http://www.ebay.com.au/sch/sis.html?_kw=2.2%22+Serial+TFT+SPI+LCD+Module+Display+240x320+Chip+ILI9340C+PCB+Adapter+SD+Card&amp;amp;_id=281241345505&quot;&gt;eBay&lt;/a&gt; for a ~$6 AUD.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;This was then connected to the Raspberry using the GPIO header by making up a short adapter cable between the two. The pinouts I used are as follows:&lt;/p&gt;
+
+&lt;p&gt;LCD PinRPI PinRPI Pin #&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td&gt;
+      BL_LED
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      GPIO_18
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      12
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      SCK
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      SCLK
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      23
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      MISO
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      MISO
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      21
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      MOSI
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      MOSI
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      19
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      CS
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      CE0
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      24
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      RST
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      GPIO 25
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      22
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      D/C
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      GPIO 24
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      18
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      Vin
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      3.3V
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      17
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;
+      GND
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      GND
+    &lt;/td&gt;
+    
+    &lt;td&gt;
+      20
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;p&gt;Giving a cable that looks something like this:&lt;figure id=&quot;attachment_104&quot; style=&quot;width: 300px&quot; class=&quot;wp-caption alignnone&quot;&gt;&lt;/figure&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg&quot;&gt;&lt;img class=&quot;size-medium wp-image-104&quot; alt=&quot;26 way ribbon able cut ans soldered to the TFT.&quot; src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg&quot; width=&quot;300&quot; height=&quot;200&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg 1024w&quot; sizes=&quot;(max-width: 300px) 100vw, 300px&quot; /&gt;&lt;/a&gt;&amp;lt;figcaption class=&quot;wp-caption-text&quot;&amp;gt;26 way ribbon cable cut and soldered to the TFT.&amp;lt;/figcaption&amp;gt;&amp;lt;/figure&amp;gt;&lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;h2 id=&quot;the-software&quot;&gt;The Software&lt;/h2&gt;
+
+&lt;p&gt;There’s an excellent driver written by &lt;a href=&quot;https://github.com/notro&quot;&gt;Notro&lt;/a&gt; and called FBTFT and can be downloaded from his repository here:  &lt;a href=&quot;https://github.com/notro/fbtft&quot;&gt;https://github.com/notro/fbtft&lt;/a&gt;&lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;h3 id=&quot;setup&quot;&gt;Setup&lt;/h3&gt;
+
+&lt;p&gt;Here’s how I setup mine. I can’t really take any credit for this, I just followed the instructions provided by &lt;a href=&quot;http://gihub.com/notro/fbtft/&quot;&gt;Notro&lt;/a&gt; and choose the right module.&lt;/p&gt;
+
+&lt;p&gt;Check the spi line is commented out&lt;/p&gt;
+
+&lt;pre&gt;sudo nano /etc/modprobe.d/raspi-blacklist.conf&lt;/pre&gt;
+
+&lt;p&gt;Install a the new kernel modules&lt;/p&gt;
+
+&lt;pre&gt;sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
+sudo shutdown -r now&lt;/pre&gt;
+
+&lt;p&gt;Load the modules, which in our case is adafruit22a&lt;/p&gt;
+
+&lt;pre&gt;sudo modprobe fbtft_device name=adafruit22a&lt;/pre&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt;I then made it permanent by adding the following to /etc/modules&lt;/p&gt;
+
+&lt;pre&gt;fbtft_device name=adafruit22a verbose=0&lt;/pre&gt;
+
+&lt;p&gt;and the following to /boot/cmdline.txt&lt;/p&gt;
+
+&lt;pre&gt;fbcon=map:10 fbcon=font:VGA8x8 fbcon=rotate:1&lt;/pre&gt;
+
+&lt;p&gt;Then you should get something that looks like this:&lt;figure id=&quot;attachment_105&quot; style=&quot;width: 300px&quot; class=&quot;wp-caption alignnone&quot;&gt;&lt;/figure&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg&quot;&gt;&lt;img class=&quot;size-medium wp-image-105&quot; alt=&quot;X server running on the 2.2&amp;quot; TFT in portrait mode.&quot; src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg&quot; width=&quot;300&quot; height=&quot;200&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w&quot; sizes=&quot;(max-width: 300px) 100vw, 300px&quot; /&gt;&lt;/a&gt;&amp;lt;figcaption class=&quot;wp-caption-text&quot;&amp;gt;X server running on the 2.2” TFT in portrait mode.&amp;lt;/figcaption&amp;gt;&amp;lt;/figure&amp;gt;&lt;/p&gt;
+</description>
+        <pubDate>Wed, 04 Jun 2014 05:42:33 +1000</pubDate>
+        <link>http://localhost:4000/electronics/linux/2014/06/04/2-2-ili9340c-tft-and-the-raspberry-pi.html</link>
+        <guid isPermaLink="true">http://localhost:4000/electronics/linux/2014/06/04/2-2-ili9340c-tft-and-the-raspberry-pi.html</guid>
+        
+        <category>Linux</category>
+        
+        <category>Raspberry Pi</category>
+        
+        
+        <category>Electronics</category>
+        
+        <category>Linux</category>
+        
+      </item>
+    
+      <item>
+        <title>Getting Started with the STM32F3 Discovery Board on Ubuntu 13.10</title>
+        <description>&lt;p&gt;On a whim I went out and added a STM32F3-Discovery Development board to a rs-online order. The board contains an STM32F303 ARM-Coretex M4 processor capable of ~70MHz and has four  5 MSPS ADCs, 12 Fast DACs, hardware DSP and FPU; making it an ideal candidate for building a software defined radio. Although before I could get to that I had to setup the tools needed to actually program the thing. Having never programmed an ARM chip before (well not bare metal anyway). Here are the steps that I went through to get it working. Most of which are taken from articles published here: http://engineering-diy.blogspot.com.au/2012/11/stm32f3-discovery-eclipse-openocd.html . I’m just collating them all together for reference.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;Before we get into it, there are two tool chains one proprietary tool chain that is less well featured but slightly simpler to install and a free and open-source tool chain that has everything working and requires a little more effort to get going. I opted for the GCC tool chain as it was the only one which the FPU worked in.&lt;/p&gt;
+
+&lt;p&gt;So here are the steps (Some details are omitted for the minute)&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Install Eclipse, either through apt or the website. Make sure you get the one for C/C++ development or you might be missing bits.&lt;/li&gt;
+  &lt;li&gt;Install openOCD. I used the version in ubuntu 13.10 it seemed to work pretty well.&lt;/li&gt;
+  &lt;li&gt;Install GDB hardware debugging into Eclipse. Using the Eclipse package manger&lt;/li&gt;
+  &lt;li&gt;Get the gcc-arm-eabi tool chain addition for eclipse and add that to eclipse. It can be found here:  http://sourceforge.net/projects/gnuarmeclipse/&lt;/li&gt;
+  &lt;li&gt;Add this PPA: sudo add-apt-repository ppa:terry.guo/gcc-arm-embedded&lt;/li&gt;
+  &lt;li&gt;Edit /etc/apt/sources.list.d/terry_guo-gcc-arm-embedded-saucy.list swapping sauce for ringtail. You will also need to uncomment the src line and comment out the binary package repository.&lt;/li&gt;
+  &lt;li&gt;sudo apt-get update&lt;/li&gt;
+  &lt;li&gt;sudo apt-get install apt-src&lt;/li&gt;
+  &lt;li&gt;sudo apt-src install gcc-arm-none-eabi&lt;/li&gt;
+  &lt;li&gt;sudo apt-get remove texinfo&lt;/li&gt;
+  &lt;li&gt;wget http://launchpadlibrarian.net/125194117/texinfo_4.13a.dfsg.1-10ubuntu4_amd64.deb&lt;/li&gt;
+  &lt;li&gt;dpgk -i texinfo_4.13a.dfsg.1-10ubuntu4_amd64.deb&lt;/li&gt;
+  &lt;li&gt;cd gcc-arm-none-eabi-4-8-2013q4&lt;/li&gt;
+  &lt;li&gt;fakeroot ./debian/rules binary&lt;/li&gt;
+  &lt;li&gt;sudo dpkg -i ../gcc-arm-none-eabi_4-8-2013q4-0raring9_amd64.deb&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;Then everything should be setup ready to go.&lt;/p&gt;
+
+&lt;p&gt;I’ll add a section in about testing it all once I’ve finished setting it up myself and testing it.&lt;/p&gt;
+</description>
+        <pubDate>Sat, 22 Feb 2014 09:38:59 +1100</pubDate>
+        <link>http://localhost:4000/electronics/linux/uncategorized/2014/02/22/getting-started-with-the-stm32f3-discovery-board-on-ubuntu-13-10.html</link>
+        <guid isPermaLink="true">http://localhost:4000/electronics/linux/uncategorized/2014/02/22/getting-started-with-the-stm32f3-discovery-board-on-ubuntu-13-10.html</guid>
+        
+        <category>ARM</category>
+        
+        <category>Linux</category>
+        
+        <category>Ubuntu</category>
+        
+        
+        <category>Electronics</category>
+        
+        <category>Linux</category>
+        
+        <category>Uncategorized</category>
+        
+      </item>
+    
+      <item>
+        <title>AD9850 - 40MHZ DDS</title>
+        <description>&lt;p&gt;I recently purchased a small DDS board from ebay for $5 for use in a future project, I’d also seen on the internet a frequency counting library for the arduino and thought this the perfect time put the two together, just to see how they both worked.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634.jpg&quot;&gt;&lt;img src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-271x300.jpg&quot; alt=&quot;&quot; width=&quot;271&quot; height=&quot;300&quot; class=&quot;alignnone size-medium wp-image-172&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-271x300.jpg 271w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-768x851.jpg 768w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634-924x1024.jpg 924w, https://aaron-brown.net/blog/wp-content/uploads/2013/07/DSC_0634.jpg 1468w&quot; sizes=&quot;(max-width: 271px) 100vw, 271px&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;The DDS takes a 40 bit configuration word, which sets both the frequency and the phase, this can either be clocked in serially, or a 5 8 but words. I opted for the serial option, though laziness of not wanting to connect a bunch more wires. The module I’d purchased has a slight discrepancy compared to the Analog Devices data sheet, on the board the analogue output is labelled as ZOUT and ZOUT2, rather than the IOUT and IOUTB.&lt;/p&gt;
+
+&lt;p&gt;The frequency counting library is that of Martin Narwth, &lt;a href=&quot;http://interface.khm.de/index.php/lab/experiments/arduino-frequency-counter-library/&quot;&gt;http://interface.khm.de/index.php/lab/experiments/arduino-frequency-counter-library/&lt;/a&gt;, although I first come across it through the frequency counter project of &lt;a href=&quot;http://www.toddfun.com/2013/02/07/arduino-frequency-display-for-kenwood-ts-520s-hf-ham-radio-part-1/&quot;&gt;Todd Harrison&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;To initialize the DDS a single pulse on each of the RESET, W_CLK and FQ_UD pins is all that’s required before you can start clocking in your desired frequency.&lt;/p&gt;
+
+&lt;p&gt;The first 4 bytes of the control word contain the frequency, with the last byte contain control bits and the phase, as i wasn’t terribly interested in the phase of the wave generated I just set this to 0 every time.&lt;/p&gt;
+
+&lt;p&gt;The 4 bytes for the frequency are calculated as follows:&lt;/p&gt;
+
+&lt;p&gt;fword = freq * 2^32/CLKIN&lt;/p&gt;
+
+&lt;p&gt;Where CLKIN in this case is 125MHz&lt;/p&gt;
+
+&lt;p&gt;I did notice that the accuracy of the frequency counter on the arduino varied wildly depending on the gate time used, the website for the library states that 10, 100, or a 1000 ms can be used, however I found this lead to the output being a factor of either 100 or 10 out if 10 and 100ms were used respectively, hence I went for the 1000ms gate time.&lt;/p&gt;
+
+&lt;p&gt;When measuring the frequency being generated by the DDS I found the arduino consistently gave my 10,006Hz instead of the 10KHz I asked it to generate, although until I get access to a properly calibrated frequency generator I don’t know which is at fault.&lt;/p&gt;
+
+&lt;p&gt;Here’s the sketch I used, it’s similar to the example provided with the frequency counter, with ust the DDS control added in:&lt;/p&gt;
+
+&lt;pre&gt;#include &amp;lt;FreqCounter.h&amp;gt;
+#define pulseHigh(pin) {digitalWrite(pin, HIGH); digitalWrite(pin, LOW); }&lt;/pre&gt;
+
+&lt;pre&gt;unsigned long frq;
+int cnt;
+int pinLed=13;
+int pinRESET=4;
+int pinFU=3;
+int pinWCLK=2;
+int pinD7=6;&lt;/pre&gt;
+
+&lt;pre&gt;void sendFreq(double freq) {
+ int32_t f = freq * 4294967295/125000000;
+ for (int b=0; b&amp;lt;4; b++, f&amp;gt;&amp;gt;=8) {
+ tfr_byte(f &amp;amp; 0xFF);
+ }
+tfr_byte(0x000);
+pulseHigh(pinFU);
+}&lt;/pre&gt;
+
+&lt;pre&gt;void tfr_byte(byte data) {
+ for (int i =0; i &amp;lt; 8; i++, data &amp;gt;&amp;gt;=1) {
+ digitalWrite(pinD7, data &amp;amp; 0x01);
+ pulseHigh(pinWCLK);
+ }
+}&lt;/pre&gt;
+
+&lt;pre&gt;void init_dds() {
+ pinMode(pinRESET, OUTPUT); 
+ pinMode(pinFU, OUTPUT);
+ pinMode(pinWCLK, OUTPUT);
+ pinMode(pinD7, OUTPUT);
+
+ digitalWrite(pinRESET, LOW);
+ digitalWrite(pinWCLK, LOW);
+ digitalWrite(pinD7, LOW);
+ digitalWrite(pinFU, LOW);
+
+ pulseHigh(pinRESET);
+ pulseHigh(pinWCLK);
+ pulseHigh(pinFU);
+
+}&lt;/pre&gt;
+
+&lt;pre&gt;void setup() {
+ pinMode(pinLed, OUTPUT);
+ init_dds();
+ Serial.begin(115200); // connect to the serial port
+ sendFreq(10000);
+ Serial.println(&quot;Frequency Counter&quot;);
+
+}&lt;/pre&gt;
+
+&lt;pre&gt;void loop() {
+
+ // wait if any serial is going on
+ FreqCounter::f_comp=6; // Cal Value / Calibrate with professional Freq Counter
+ FreqCounter::start(1000); // 1000 ms Gate Time&lt;/pre&gt;
+
+&lt;pre&gt;while (FreqCounter::f_ready == 0) 
+ //sendFreq(cnt);
+ delay(10);
+ frq=FreqCounter::f_freq;
+ Serial.print(cnt++);
+ Serial.print(&quot; Freq: &quot;);
+ Serial.println(frq);
+ delay(20);
+ digitalWrite(pinLed,!digitalRead(pinLed)); // blink Led&lt;/pre&gt;
+
+&lt;pre&gt;}&lt;/pre&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+</description>
+        <pubDate>Fri, 19 Jul 2013 09:15:27 +1000</pubDate>
+        <link>http://localhost:4000/electronics/2013/07/19/ad9850-40mhz-dds.html</link>
+        <guid isPermaLink="true">http://localhost:4000/electronics/2013/07/19/ad9850-40mhz-dds.html</guid>
+        
+        <category>arduino</category>
+        
+        
+        <category>Electronics</category>
+        
+      </item>
+    
+      <item>
+        <title>RTL-SDR on the Raspberry PI</title>
+        <description>&lt;h2 id=&quot;intro&quot;&gt;Intro:&lt;/h2&gt;
+
+&lt;p&gt;A while ago I decided to venture into the world of Ham Radio. Under the advice of   &lt;a href=&quot;http://geoge-smart.co.uk&quot; target=&quot;_blank&quot;&gt;George&lt;/a&gt; I went out a purchased a cheap DVB USB dongle to use as a Software Defined Radio (SDR). I had thought about using it with the Raspberry Pi I bought a while ago.&lt;/p&gt;
+
+&lt;h2 id=&quot;how&quot;&gt;How?&lt;/h2&gt;
+
+&lt;p&gt;The software was pretty straight forward to setup, here are my instructions from a fresh install of the Raspbian distribution:&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;p&gt;Only two additional packages are needed&lt;/p&gt;
+
+&lt;pre&gt;apt-get install cmake libusb-1.0-0-dev&lt;/pre&gt;
+
+&lt;p&gt;Download the latest Source&lt;/p&gt;
+
+&lt;pre&gt;git clone git://git.osmocom.org/rtl-sdr.git&lt;/pre&gt;
+
+&lt;p&gt;Actually do the building:&lt;/p&gt;
+
+&lt;pre&gt;cd rtl-sdr/&lt;/pre&gt;
+
+&lt;pre&gt;mkdir build&lt;/pre&gt;
+
+&lt;pre&gt;cd build&lt;/pre&gt;
+
+&lt;pre&gt;cmake ../&lt;/pre&gt;
+
+&lt;pre&gt;make&lt;/pre&gt;
+
+&lt;pre&gt;sudo make install&lt;/pre&gt;
+
+&lt;pre&gt;sudo ldconfig&lt;/pre&gt;
+
+&lt;h2 id=&quot;it-doesnt-work&quot;&gt;It Doesn’t work?&lt;/h2&gt;
+
+&lt;p&gt;I found that on my particular PI (original 256MB Model B) that when the RTL-SDR stick was plugged directly into the USB ports on the PI I got the following repeated endlessly when I tried to run rtl_fm:&lt;/p&gt;
+
+&lt;pre&gt;rtlsdr_demod_write_reg failed with -1
+ rtlsdr_demod_read_reg failed with -1&lt;/pre&gt;
+
+&lt;p&gt;I first attempted to plug the RTL-SDR into a powered hub and instantly the issue went away.  So I’m guessing everytime the rtl library reads or writes to the device it draws slightly too much power and the polyfuses trip. I haven’t yet bypassed them to find out if this is the case.&lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+
+&lt;p&gt; &lt;/p&gt;
+</description>
+        <pubDate>Fri, 14 Jun 2013 10:56:52 +1000</pubDate>
+        <link>http://localhost:4000/linux/2013/06/14/rtl-sdr-on-the-raspberry-pi.html</link>
+        <guid isPermaLink="true">http://localhost:4000/linux/2013/06/14/rtl-sdr-on-the-raspberry-pi.html</guid>
+        
+        <category>hamradio</category>
+        
+        <category>Linux</category>
+        
+        <category>rpi</category>
+        
+        <category>rtlsdr</category>
+        
+        
+        <category>Linux</category>
+        
+      </item>
+    
+      <item>
+        <title>ADS-B</title>
+        <description>&lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
+
+&lt;p&gt;Having bought an RTL-SDR compatible dongle recently I thought I could see what I could make it do. So one for the first things I did successfully was tracking planes using ADS-B.&lt;/p&gt;
+
+&lt;p&gt;ADS-B or Automatic Dependant Surveillance Broadcast (http://en.wikipedia.org/wiki/Automatic_dependent_surveillance-broadcast) is used to track Aircraft, each plane is fitted with a transmitter which broadcasts its position, heading, altitude, identification and a number of other things on 1090MHz.&lt;/p&gt;
+
+&lt;h2&gt;&lt;!--more--&gt;&lt;/h2&gt;
+
+&lt;p&gt;##&lt;/p&gt;
+
+&lt;h2 id=&quot;windows&quot;&gt;Windows&lt;/h2&gt;
+
+&lt;p&gt;I first made it work quite simply in Windows using adsb# which can be found here:&lt;/p&gt;
+
+&lt;p&gt;http://sdrsharp.com/index.php/a-simple-and-cheap-ads-b-receiver-using-rtl-sdr&lt;/p&gt;
+
+&lt;p&gt;This connects to the dongle, tunes it to the right frequency and begins decoding the packets and pumping the out on port 47806.&lt;/p&gt;
+
+&lt;p&gt;The next thing to do is to use something like ADSB Scope (http://www.sprut.de/electronic/pic/projekte/adsb/adsb_en.html#downloads) to connect to adsb# and plot the packets to actually see some planes moving.&lt;/p&gt;
+
+&lt;p&gt;I did this with limited success:&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;http://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope.png&quot;&gt;&lt;img class=&quot;alignnone size-medium wp-image-30&quot; alt=&quot;adsbscope&quot; src=&quot;http://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-300x168.png&quot; width=&quot;300&quot; height=&quot;168&quot; srcset=&quot;https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-300x168.png 300w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-1024x575.png 1024w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope-624x350.png 624w, https://aaron-brown.net/blog/wp-content/uploads/2013/05/adsbscope.png 1366w&quot; sizes=&quot;(max-width: 300px) 100vw, 300px&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+
+&lt;p&gt;I left it running over night and whilst I was at work and managed to get a fairly long list of planes that had gone by:&lt;/p&gt;
+
+&lt;pre&gt;7C7EEE #Australia 16:50:17
+ 7F03EC #Australia &amp;gt; 16:51:48
+ 7C6D39 VH-VUZ B738 B738 &amp;gt; 16:53:13
+ 7C1470 VH-EBM A332 A330-202 &amp;gt; 16:54:41
+ 7F03EC #Australia &amp;lt; 16:56:51
+ 7C6D39 VH-VUZ B738 B738 17:00:00
+ 7C80B7 VH-ZPL E190 ERJ 190-100IGW &amp;gt; 17:00:44
+ 7C1470 VH-EBM A332 A330-202 &amp;lt; 17:04:25
+ 7C6B09 VH-VFF A320 A320 &amp;lt; 17:06:47
+ 7C6A58 VH-VAI &amp;lt; 17:09:49
+ 7C80B7 VH-ZPL E190 ERJ 190-100IGW 17:20:31
+ 7C6B38 VH-VGQ A320 A320 &amp;gt; 17:24:42
+ 7C6C2D VH-VNJ A320 A320-232 &amp;gt; 17:29:46
+ 7C146B VH-EBH A332 A330-202 &amp;lt; 17:30:38 QFA773
+ 7C6C2D VH-VNJ A320 A320-232 17:39:06
+ 7C6B38 VH-VGQ A320 A320 &amp;lt; 17:42:36 JST737
+ C81DD5 ZK-ZQF B738 B738 17:44:16
+ 7C802C VH-ZLQ SF34 340B &amp;gt; 17:48:11
+ 7C7527 VH-XFD A332 A332 &amp;gt; 17:51:01
+ 7C146A VH-EBG A332 A330-203 &amp;lt; 17:54:41 QFA569
+ 7C802C VH-ZLQ SF34 340B &amp;lt; 17:56:21
+ 7C7527 VH-XFD A332 A332 18:03:03
+ 7C6B4F VH-VHD A319 A319-115X(CJ) &amp;gt; 18:03:04
+ 7C6A89 VH-VBV B737 B737 &amp;gt; 18:03:06
+ 7C5B59 VH-SBV DH8C DH8C &amp;lt; 18:08:18
+ 7C6A89 VH-VBV B737 B737 &amp;lt; 18:08:51
+ 7C6B4F VH-VHD A319 A319-115X(CJ) 18:21:57
+ 7C6599 #Australia 18:27:56
+ 7C52FA VH-QOC DH8D DH8D &amp;gt; 18:30:13
+ C8169D ZK-OJA A320 A320-232 &amp;gt; 18:37:21
+ 7C6B0B VH-VFH A320 A320 &amp;lt; 18:37:48
+ C8169D ZK-OJA A320 A320-232 18:43:31
+ 7C6A57 VH-VAH BE20 BE20 &amp;gt; 18:44:12
+ 7C4E1C VH-PPQ D328 328-110 &amp;gt; 18:45:10
+ 7C52FA VH-QOC DH8D DH8D 18:46:03
+ 7C1479 #Australia &amp;lt; 18:48:32
+ 7C6599 #Australia 18:52:19
+ 7C146C VH-EBI A332 A330-202 &amp;gt; 18:53:05
+ 7C6C5A VH-VOS B738 B737-8FE &amp;gt; 18:55:03
+ 7C6D25 VH-VUF B738 B737-8FE 19:00:28
+ 7C4E1C VH-PPQ D328 328-110 &amp;lt; 19:00:29 PPQ
+ 7C6A57 VH-VAH BE20 BE20 &amp;lt; 19:02:17 AM312
+ 7C146C VH-EBI A332 A330-202 &amp;lt; 19:03:09 QFA571
+ 7C15AF VH-EKH SF34 SF34 19:08:14
+ CDCF28 #ufo &amp;gt; 19:09:59
+ 7C6C5A VH-VOS B738 B737-8FE 19:10:19
+ 7C802C VH-ZLQ SF34 340B &amp;gt; 19:14:11
+ CDCF28 #ufo 19:16:37
+ 7C5B59 VH-SBV DH8C DH8C &amp;gt; 19:19:43
+ 7C6599 #Australia &amp;gt; 19:19:44
+ 7C6599 #Australia &amp;lt; 19:24:47
+ 7C6C27 VH-VND A320 A320-232 19:26:22
+ 7C1470 VH-EBM A332 A330-202 &amp;lt; 19:26:33 QFA481
+ 7C52FD VH-QOF DH8D DH8D 19:30:03
+ 7C5B59 VH-SBV DH8C DH8C &amp;lt; 19:31:07
+ 7C6599 #Australia 19:33:38&lt;/pre&gt;
+</description>
+        <pubDate>Tue, 21 May 2013 05:45:04 +1000</pubDate>
+        <link>http://localhost:4000/electronics/2013/05/21/ads-b.html</link>
+        <guid isPermaLink="true">http://localhost:4000/electronics/2013/05/21/ads-b.html</guid>
+        
+        <category>hamradio</category>
+        
+        <category>rtlsdr</category>
+        
+        <category>windows</category>
+        
+        
+        <category>Electronics</category>
+        
+      </item>
+    
+      <item>
+        <title>Raspberry PI - USB Hub error</title>
+        <description>&lt;p&gt;When playing with the raspberry Pi I noticed a couple of oddities. If I have a mouse and keyboard plugged into a usb hub the ethernet goes very slowly and as soon as X is run pretty much becomes unusable, filling the kernel messages with:&lt;/p&gt;
+
+&lt;p&gt;[ 2354.487491] smsc95xx 1-1.1:1.0: eth0: Failed to read register index 0x00000114&lt;/p&gt;
+
+&lt;p&gt;[ 2354.487530] smsc95xx 1-1.1:1.0: eth0: MII is busy in smsc95xx_mdio_read&lt;/p&gt;
+
+&lt;p&gt;[ 2359.487451] smsc95xx 1-1.1:1.0: eth0: Failed to read register index 0x00000114&lt;/p&gt;
+
+&lt;p&gt;[ 2359.487499] smsc95xx 1-1.1:1.0: eth0: MII is busy in smsc95xx_mdio_read&lt;/p&gt;
+
+&lt;p&gt;[ 2365.587487] smsc95xx 1-1.1:1.0: eth0: Failed to read register index 0x00000114&lt;/p&gt;
+
+&lt;p&gt;[ 2370.587541] smsc95xx 1-1.1:1.0: eth0: Failed to write register index 0x00000114&lt;/p&gt;
+
+&lt;p&gt;[ 2378.717626] smsc95xx 1-1.1:1.0: eth0: Failed to read register index 0x00000118&lt;/p&gt;
+
+&lt;p&gt;and:&lt;/p&gt;
+
+&lt;p&gt;[ 601.380138] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.388141] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.396113] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.404137] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.412135] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.420139] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.428136] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.436114] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.444136] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.452137] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.460138] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.468140] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.476115] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;[ 601.484138] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped&lt;/p&gt;
+
+&lt;p&gt;This can can also be noted in the ping times to the local router, which are of the order of 0.9ms normally and 500-2500ms when a mouse and keyboard are plugged into the hub.&lt;/p&gt;
+
+&lt;p&gt;This seems to have been attributed to noise from somewhere, either from the hub or from using the HDMI (As the errors only appear to happen when X is running).&lt;/p&gt;
+
+&lt;p&gt;This has been discussed at https://github.com/raspberrypi/linux/issues/60&lt;/p&gt;
+
+&lt;p&gt;Temporarily worked around this issue by plugging both mouse and keyboard into the PI itself, although long term this is less than ideal.&lt;/p&gt;
+</description>
+        <pubDate>Sun, 22 Jul 2012 08:37:38 +1000</pubDate>
+        <link>http://localhost:4000/electronics/linux/2012/07/22/raspberry-pi-usb-hub-error.html</link>
+        <guid isPermaLink="true">http://localhost:4000/electronics/linux/2012/07/22/raspberry-pi-usb-hub-error.html</guid>
+        
+        <category>raspberrypi</category>
+        
+        
+        <category>Electronics</category>
+        
+        <category>Linux</category>
+        
+      </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,220 @@
+<!-- <!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Raspberry Pi</title>
+  <meta name="description" content="I recently received my Raspberry PI from RS a few weeks ago. Here I plan to document the oddities and things I learn. If only such that I can look them up wh...">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4000/linux/2012/06/16/raspberry-pi.html">
+  <link rel="alternate" type="application/rss+xml" title="Aaron Brown.net" href="http://localhost:4000/feed.xml">
+</head>
+
+
+  <body>
+
+    <header class="site-header">
+
+  <div class="wrapper">
+
+    <a class="site-title" href="/">Aaron Brown.net</a>
+
+    <nav class="site-nav">
+      <a href="#" class="menu-icon">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+
+      <div class="trigger">
+        
+          
+          <a class="page-link" href="/about.html">About</a>
+          
+        
+          
+          <a class="page-link" href="/academic.html">Academic</a>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+
+    <div class="page-content">
+      <div class="wrapper">
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">Raspberry Pi</h1>
+    <p class="post-meta"><time datetime="2012-06-16T02:28:36+10:00" itemprop="datePublished">Jun 16, 2012</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <p>I recently received my Raspberry PI from RS a few weeks ago. Here I plan to document the oddities and things I learn. If only such that I can look them up when I forget.</p>
+
+<p>I can wholly recommend the case sold by <a href="http://cgi.ebay.co.uk/ws/eBayISAPI.dll? ViewItem&amp;item=120922830881#ht_1489wt_1398">these guys</a> it  fits perfectly.</p>
+
+<p>If you plan to have your root FS on a USB harddrive, you need to upgrade the firmware, either using the tool by hexxeh using his awesome util found (<a href="https://github.com/Hexxeh/rpi-update">https://github.com/Hexxeh/rpi-update</a>) or by manually pulling the latest from <a href="https://github.com/raspberrypi/firmware" title="Github:Raspberrypi/firmware">https://github.com/raspberrypi/firmware</a></p>
+
+<p> </p>
+
+<p><del>If you want to play audio from mplayer, it’s broken. Well very buggy there’s currently an open issue https://github.com/raspberrypi/firmware/issues/2 addressing it in which anumber of things are suggested. Although it can be bodged round using “mplayer -ao sdl” to play viasdl which some reason gets round (from my understanding) the buffer underrun in the alsa module</del>. - This was fixed! 😛</p>
+
+<p> </p>
+
+<p>A good powersupply is vital, otherwise you can expect all of the issues mentioned over at: <a href="http://elinux.org/R-Pi_Troubleshooting#Troubleshooting_power_problems">http://elinux.org/R-Pi_Troubleshooting#Troubleshooting_power_problems</a></p>
+
+<p><strong>Pointless Things Discovered:</strong></p>
+
+<p>LAMMPS (http://lammps.sandia.gov/) can be run on the PI, it is however very slow. Using stock debian-arm and lammps built with gcc -mfloat-abi=softfp. I managed to achieve 100ps NPT in 89 hours for alanine with 1728TIP3P water molecules. This could be improved if I moved to Raspbian (http://www.raspbian.org/) which is built to use the hardware floating point unit.</p>
+
+  </div>
+
+</article>
+
+      </div>
+    </div>
+
+    <footer class="site-footer">
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Aaron Brown.net</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>Aaron Brown.net</li>
+          <li><a href="mailto:"></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        <ul class="social-media-list">
+          
+
+          
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p></p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+  </body>
+
+</html> -->
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+
+<!-- Begin Jekyll SEO tag v2.3.0 -->
+<title>Raspberry Pi | Aaron Brown.net</title>
+<meta property="og:title" content="Raspberry Pi" />
+<meta name="author" content="aaron" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="I recently received my Raspberry PI from RS a few weeks ago. Here I plan to document the oddities and things I learn. If only such that I can look them up when I forget." />
+<meta property="og:description" content="I recently received my Raspberry PI from RS a few weeks ago. Here I plan to document the oddities and things I learn. If only such that I can look them up when I forget." />
+<link rel="canonical" href="http://localhost:4000/linux/2012/06/16/raspberry-pi.html" />
+<meta property="og:url" content="http://localhost:4000/linux/2012/06/16/raspberry-pi.html" />
+<meta property="og:site_name" content="Aaron Brown.net" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2012-06-16T02:28:36+10:00" />
+<script type="application/ld+json">
+{"name":null,"description":"I recently received my Raspberry PI from RS a few weeks ago. Here I plan to document the oddities and things I learn. If only such that I can look them up when I forget.","author":{"@type":"Person","name":"aaron"},"@type":"BlogPosting","url":"http://localhost:4000/linux/2012/06/16/raspberry-pi.html","publisher":null,"image":null,"headline":"Raspberry Pi","dateModified":"2012-06-16T02:28:36+10:00","datePublished":"2012-06-16T02:28:36+10:00","sameAs":null,"mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/linux/2012/06/16/raspberry-pi.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+    <script src="/assets/js/respond.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+    <link rel="stylesheet" href="/assets/css/ie.css">
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+  </head>
+  <body>
+      <div id="header">
+        <nav>
+          <li class="fork"><a href="">View On GitHub</a></li>
+          
+        </nav>
+      </div><!-- end header -->
+
+    <div class="wrapper">
+
+      <section>
+        <div id="title">
+          <h1>Aaron Brown.net</h1>
+          <p></p>
+          <hr>
+          <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/michigangraham">mattgraham</a></span>
+        </div>
+
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">Raspberry Pi</h1>
+    <p class="post-meta"><time datetime="2012-06-16T02:28:36+10:00" itemprop="datePublished">Jun 16, 2012</time> • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">aaron</span></span></p>
+  </header>
+
+  <div class="post-content" itemprop="articleBody">
+    <p>I recently received my Raspberry PI from RS a few weeks ago. Here I plan to document the oddities and things I learn. If only such that I can look them up when I forget.</p>
+
+<p>I can wholly recommend the case sold by <a href="http://cgi.ebay.co.uk/ws/eBayISAPI.dll? ViewItem&amp;item=120922830881#ht_1489wt_1398">these guys</a> it  fits perfectly.</p>
+
+<p>If you plan to have your root FS on a USB harddrive, you need to upgrade the firmware, either using the tool by hexxeh using his awesome util found (<a href="https://github.com/Hexxeh/rpi-update">https://github.com/Hexxeh/rpi-update</a>) or by manually pulling the latest from <a href="https://github.com/raspberrypi/firmware" title="Github:Raspberrypi/firmware">https://github.com/raspberrypi/firmware</a></p>
+
+<p> </p>
+
+<p><del>If you want to play audio from mplayer, it’s broken. Well very buggy there’s currently an open issue https://github.com/raspberrypi/firmware/issues/2 addressing it in which anumber of things are suggested. Although it can be bodged round using “mplayer -ao sdl” to play viasdl which some reason gets round (from my understanding) the buffer underrun in the alsa module</del>. - This was fixed! 😛</p>
+
+<p> </p>
+
+<p>A good powersupply is vital, otherwise you can expect all of the issues mentioned over at: <a href="http://elinux.org/R-Pi_Troubleshooting#Troubleshooting_power_problems">http://elinux.org/R-Pi_Troubleshooting#Troubleshooting_power_problems</a></p>
+
+<p><strong>Pointless Things Discovered:</strong></p>
+
+<p>LAMMPS (http://lammps.sandia.gov/) can be run on the PI, it is however very slow. Using stock debian-arm and lammps built with gcc -mfloat-abi=softfp. I managed to achieve 100ps NPT in 89 hours for alanine with 1728TIP3P water molecules. This could be improved if I moved to Raspbian (http://www.raspbian.org/) which is built to use the hardware floating point unit.</p>
+
+  </div>
+
+</article>
+
+
+      </section>
+
+    </div>
+
+    
+  </body>
+</html>
