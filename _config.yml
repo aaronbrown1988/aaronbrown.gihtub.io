@@ -8,6 +8,8 @@ twitter_username: aaronbrown1988
 collections:
   category:
     output: true
+  software:
+    output: true  
 
 defaults:
   -
