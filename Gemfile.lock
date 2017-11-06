@@ -50,7 +50,8 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  jekyll
   jekyll-theme-midnight
 
 BUNDLED WITH
-   1.11.2
+   1.16.0
