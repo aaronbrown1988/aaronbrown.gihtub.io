@@ -2,4 +2,17 @@ url: http://aaron-brown.net/blog
 title: Aaron Brown.net
 description: ""
 
-theme: jekyll-theme-midnight
+collections:
+  category:
+    output: true
+
+defaults:
+  -
+    scope:
+      path: ""
+      type: category
+    values:
+      layout: "category"
+
+
+# theme: jekyll-theme-midnight
