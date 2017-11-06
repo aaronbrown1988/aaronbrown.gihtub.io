@@ -5,6 +5,7 @@ author: aaron
 layout: post
 categories:
   - Linux
+  - Radio
 tags:
   - hamradio
   - Linux

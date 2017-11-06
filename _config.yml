@@ -1,6 +1,9 @@
 url: http://aaron-brown.net/blog
 title: Aaron Brown.net
-description: ""
+description: "A collection of half-baked software  and hardware projects"
+
+github_username: aaronbrown1988
+twitter_username: aaronbrown1988
 
 collections:
   category:
