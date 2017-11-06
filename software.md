@@ -11,5 +11,6 @@ Below is a collection of software projects I've worked on:
 <li> <h2>
   <a class="post-link" href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a>
 </h2>
+<p>{{page.description}}</p>
 </li>
 {% endfor %}

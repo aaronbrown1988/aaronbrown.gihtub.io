@@ -1,6 +1,6 @@
 ---
 title: WSPR Web interface
-date: 2013-07-05T16:03:15+00:00
+description: An Angular web app for interacting with WSPR propogation Data
 author: Aaron
 layout: page
 ---
