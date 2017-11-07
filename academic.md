@@ -1,10 +1,8 @@
 ---
-id: 47
 title: Academic
 date: 2013-07-05T16:03:15+00:00
 author: Aaron
 layout: page
-guid: http://aaron-brown.net/blog/?page_id=47
 ---
 Here's a brief overview of my academic career, broken up into things I've published, places I've studied and conferences I've attended.
 
