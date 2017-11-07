@@ -12,9 +12,11 @@ tags:
 ---
 ## Introduction
 
-This page describes how I went about connecting a small 2.2" TFT display to the Raspberry Pi. This page is mainly for reference about what chip is in the display and what modules are required to make it work.<figure id="attachment_105" style="width: 300px" class="wp-caption alignnone">
+This page describes how I went about connecting a small 2.2" TFT display to the Raspberry Pi. This page is mainly for reference about what chip is in the display and what modules are required to make it work.
 
-[<img class="size-medium wp-image-105" alt="X server running on the 2.2&quot; TFT in portrait mode." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" />](http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg)<figcaption class="wp-caption-text">X server running on the 2.2" TFT in portrait mode.</figcaption></figure> 
+
+![X server running on the 2.2" TFT in portrait mode.]({{ "/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" | absolute_url }})
+
 
 ## The hardware
 
@@ -154,9 +156,9 @@ LCD PinRPI PinRPI Pin #
   </tr>
 </table>
 
-Giving a cable that looks something like this:<figure id="attachment_104" style="width: 300px" class="wp-caption alignnone">
+Giving a cable that looks something like this:
+![26 way ribbon cable cut and soldered to the TFT]({{ "/wp-content/uploads/2014/06/piTft_cable-300x200.jpg" | absolute_url }})
 
-[<img class="size-medium wp-image-104" alt="26 way ribbon able cut ans soldered to the TFT." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" />](http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTft_cable.jpg)<figcaption class="wp-caption-text">26 way ribbon cable cut and soldered to the TFT.</figcaption></figure> 
 
 &nbsp;
 
@@ -193,6 +195,6 @@ and the following to /boot/cmdline.txt
 
 <pre>fbcon=map:10 fbcon=font:VGA8x8 fbcon=rotate:1</pre>
 
-Then you should get something that looks like this:<figure id="attachment_105" style="width: 300px" class="wp-caption alignnone">
+Then you should get something that looks like this:
 
-[<img class="size-medium wp-image-105" alt="X server running on the 2.2&quot; TFT in portrait mode." src="http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" width="300" height="200" srcset="https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg 300w, https://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg 1024w" sizes="(max-width: 300px) 100vw, 300px" />](http://aaron-brown.net/blog/wp-content/uploads/2014/06/piTfT_Xserver.jpg)<figcaption class="wp-caption-text">X server running on the 2.2" TFT in portrait mode.</figcaption></figure>
+![X server running on the 2.2" TFT in portrait mode.]({{ "/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" | absolute_url }})
