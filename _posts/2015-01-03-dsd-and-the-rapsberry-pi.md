@@ -4,7 +4,7 @@ date: 2015-01-03T12:17:45+00:00
 author: Aaron
 layout: post
 categories:
-  - Uncategorized
+  - Linux
 tags:
   - hamradio
   - Linux

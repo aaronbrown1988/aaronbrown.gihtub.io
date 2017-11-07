@@ -6,7 +6,6 @@ layout: post
 categories:
   - Electronics
   - Linux
-  - Uncategorized
 tags:
   - ARM
   - Linux
