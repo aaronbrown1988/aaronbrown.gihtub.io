@@ -15,7 +15,7 @@ layout: page
 
 # Technology
 
-This project is developed as a cloud-native web application and is completely serveless (Wow! buzz word bing alert). The main web-app is served directly from a Google cloud storage bucket, with the backend api calls being implemented in Node.js and are run using Google Cloud Functions. Sensors are managed by the Cloud-Core, with data being streamed into a couple of Pub Sub Queues, these call additional Cloud Functions which store the data into Google Cloud Data Store. The primary choice for this technology stack was a want to not have to maintain servers or infrastructure. I've used App engine for this task previously, however I wanted to try out Cloud Functions.
+This project is developed as a cloud-native web application and is completely serveless (Wow! buzz word bingo alert). The main web-app is served directly from a Google cloud storage bucket, with the backend api calls being implemented in Node.js and are run using Google Cloud Functions. Sensors are managed by the Cloud-Core, with data being streamed into a couple of Pub Sub Queues, these call additional Cloud Functions which store the data into Google Cloud Data Store. The primary choice for this technology stack was a want to not have to maintain servers or infrastructure. I've used App engine for this task previously, however I wanted to try out Cloud Functions.
 
 
 # Hardware
