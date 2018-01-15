@@ -12,6 +12,7 @@ Here's a brief overview of my academic career, broken up into things I've publis
   * An Improved TIGER2 Implementation for NAMD Suitable for the Blue Gene Architecture - Comp. Phys. Comm. 2015, 192, 278–281 [doi:10.1016/j.cpc.2015.02.025](http://dx.doi.org/10.1016/j.cpc.2015.02.025)
   * Testing the transferability of a coarse-grained model to intrinsically disordered proteins - GO Rutter, AH Brown, D Quigley, TR Walsh, MP Allen - Physical Chemistry Chemical Physics 17 (47), 31741-31749
   * Elucidating the influence of polymorph-dependent interfacial solvent structuring at chitin surfaces - Carbohydrate Polymers 2016, 151, 916–925  [doi:10.1016/j.carbpol.2016.05.116](http://dx.doi.org/10.1016/j.carbpol.2016.05.116)
+  * Emergence of order in self-assembly of the intrinsically disordered biomineralisation peptide n16N - Molecular Simulation Vol. 0 , Iss. 0,0, [doi:10.1080/08927022.2017.1405158](https://doi.org/10.1080/08927022.2017.1405158)
 
 ## Conferences Attended:
 
