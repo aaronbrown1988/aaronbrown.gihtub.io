@@ -30,6 +30,8 @@ Here's a brief overview of my academic career, broken up into things I've publis
 
 **Title**: MD Simulation of N16n, an aragonite stabilising peptide
 
+**Thesis**: [Deakin Research Online](http://hdl.handle.net/10536/DRO/DU:30088681)
+
 **Supervisor**: Prof. Tiff Walsh. Prof. Mark Rodger
 
 **Details**: N16n is a peptide found in the shells of the Japanese pearl oyster where it is used to form the fracture resistant Nacre layer made of aragonite slabs. Despite experimental work undertaken by other groups, such as that of John Evans at NYU, little is known about how or why this peptide stabilises the formation of aragonite. The project consists around simulating a n16n under various conditions to understand the nature of this process.
