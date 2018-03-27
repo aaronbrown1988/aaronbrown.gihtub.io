@@ -10,7 +10,7 @@ before_script:
 pages:
   stage: deploy
   script:
-  - bundle exec jekyll build -d public
+  - bundle exec jekyll build -d public --baseurl '/website'
   artifacts:
     paths:
     - public
