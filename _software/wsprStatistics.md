@@ -13,7 +13,7 @@ An Angular web app for analysing WSPR propogation data, to detemine (on average)
 
 
 # Technology
-The web app is a spring-boot application deployed to Google's app engine. This allows for the app to be scaled with demand, and allows for scaling to 0 if the app isn't used for a period of time. The WSPR data is stored in BigQuery, whose hosting costs are generously supported by [https://www.twitter.com/| Graham Polley]. The data is manually updted from wsprnet, once a month (when I remember) in which a number of other statistics are calculated.
+The web app is a spring-boot application deployed to Google's app engine. This allows for the app to be scaled with demand, and allows for scaling to 0 if the app isn't used for a period of time. The WSPR data is stored in BigQuery, whose hosting costs are generously supported by [Graham Polley](https://www.twitter.com/polleyg). The data is manually updted from wsprnet, once a month (when I remember) in which a number of other statistics are calculated.
 
 
 # Where is it?
