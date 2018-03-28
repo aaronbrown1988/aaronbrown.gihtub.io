@@ -18,8 +18,12 @@ The web app is a spring-boot application deployed to Google's app engine. This a
 
 # Where is it?
 
+It's on the following super catchy url: [https://wsprstats-163301.appspot.com/index.html](https://wsprstats-163301.appspot.com/index.html)
+
 
 #Code?
+
+Code for the project can be found on [github](https://github.com/aaronbrown1988/wsprStatistics)
 
  
 

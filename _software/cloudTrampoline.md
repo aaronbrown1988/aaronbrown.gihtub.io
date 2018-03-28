@@ -1,5 +1,5 @@
 ---
-title: Air Score
+title: Cloud Score
 description: A cloud based trampoline scoring and competition Management system
 date: 2013-07-05T16:03:15+00:00
 author: Aaron
@@ -19,5 +19,7 @@ This project is developed as a cloud-native web application and is completely se
 
 
 # Hardware
+
+Hardware was to be an esp2866, with a custome designed sensing element, although finding the required libraries for generating JWT (JSON web Tokens) for this proved to be somewhat difficult. So the initial protoype will be built using a RapsberrpyPi model 3, as I can use Javascript libraries from other parts of the project to cut down on the debugging and development time.
 
  
