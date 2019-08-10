@@ -3,12 +3,14 @@ image: ruby:2.3
 cache:
   paths:
   - vendor/
+  - node_modules/
 
 before_script:
   - bundle install --path vendor
 
 pages:
-  stage: deploy
+  image: ruby:2.3
+  stage: build
   script:
   - bundle exec jekyll build -d public
   artifacts:
@@ -17,12 +19,11 @@ pages:
   only:
   - master
 
-test:
+deploy:
+  image: node:current
   stage: test
   script:
-  - bundle exec jekyll build -d test
-  artifacts:
-    paths:
-    - test
-  except:
+  - npm install
+  - npm run deploy
+  only:
   - master
