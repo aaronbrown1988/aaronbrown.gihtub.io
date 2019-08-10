@@ -5,23 +5,18 @@ cache:
   - vendor/
   - node_modules/
 
-before_script:
-  - bundle install --path vendor
-
 pages:
   image: ruby:2.3
   stage: build
   script:
+  - bundle install --path vendor
   - bundle exec jekyll build -d public
-  artifacts:
-    paths:
-    - public
   only:
   - master
 
 deploy:
   image: node:current
-  stage: test
+  stage: deploy
   script:
   - npm install
   - npm run deploy
