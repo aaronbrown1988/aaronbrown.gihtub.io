@@ -5,6 +5,10 @@ cache:
   - vendor/
   - node_modules/
 
+stages:
+  - build
+  - deploy
+
 pages:
   image: ruby:2.3
   stage: build
@@ -19,6 +23,6 @@ deploy:
   stage: deploy
   script:
   - npm install
-  - npm run deploy
+  - npm run deploy $FIREBASE_AUTH
   only:
   - master
