@@ -12,7 +12,7 @@ tags:
 
 ## Why?
 
-As part of creating the [custom wspr spot server]({% post_url 2019-01-06-creating-a-custom-wsprt-spot-server %}) and [building WSJTX from source]({% post_url 2019-01-06-building-wsjtx-from-source-on-ubuntu-18-10 %}) I created a docker container that contained WSJTX build from source
+As part of creating the [custom wspr spot server]({% post_url 2019-01-06-creating-a-custom-wspr-spot-server %}) and [building WSJTX from source]({% post_url 2019-01-06-building-wsjtx-from-source-on-ubuntu-18-10 %}) I created a docker container that contained WSJTX build from source
 such that I could keep the version of WSJTX that I was build seperate from the one that I had on my local machine, it also meant that once build I could use that version of 
 WSJTX anywhere I had docker and not worry about missing dependancies.
 
