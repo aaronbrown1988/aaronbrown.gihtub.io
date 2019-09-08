@@ -17,6 +17,9 @@ jekyll:
   - bundle exec jekyll build -d public
   only:
   - master
+  artifacts:
+    paths:
+      - public
 
 deploy:
   image: node:current
