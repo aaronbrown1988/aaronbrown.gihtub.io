@@ -21,7 +21,7 @@ jekyll:
 deploy:
   image: node:current
   stage: deploy
-  depenencies:
+  dependencies:
     - jekyll
 
   script:
