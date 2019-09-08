@@ -4,7 +4,7 @@ date: 2019-09-07T16:56:27+10:00
 author: Aaron
 layout: post
 categories:
-  - Ham Radio
+  - Radio
 tags:
   - WSJTX
   - WSPR
