@@ -9,7 +9,7 @@ stages:
   - build
   - deploy
 
-pages:
+jekyll:
   image: ruby:2.3
   stage: build
   script:
@@ -21,6 +21,9 @@ pages:
 deploy:
   image: node:current
   stage: deploy
+  depenencies:
+    - jekyll
+
   script:
   - npm install
   - npm run deploy $FIREBASE_AUTH
