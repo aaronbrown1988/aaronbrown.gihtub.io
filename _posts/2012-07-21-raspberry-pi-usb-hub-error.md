@@ -10,7 +10,7 @@ tags:
   - raspberrypi
 ---
 When playing with the raspberry Pi I noticed a couple of oddities. If I have a mouse and keyboard plugged into a usb hub the ethernet goes very slowly and as soon as X is run pretty much becomes unusable, filling the kernel messages with:
-
+```
 [ 2354.487491] smsc95xx 1-1.1:1.0: eth0: Failed to read register index 0x00000114
   
 [ 2354.487530] smsc95xx 1-1.1:1.0: eth0: MII is busy in smsc95xx\_mdio\_read
@@ -24,36 +24,14 @@ When playing with the raspberry Pi I noticed a couple of oddities. If I have a m
 [ 2370.587541] smsc95xx 1-1.1:1.0: eth0: Failed to write register index 0x00000114
   
 [ 2378.717626] smsc95xx 1-1.1:1.0: eth0: Failed to read register index 0x00000118
+```
 
 and:
-
+```
 [ 601.380138] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
   
 [ 601.388141] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.396113] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.404137] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.412135] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.420139] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.428136] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.436114] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.444136] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.452137] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.460138] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.468140] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.476115] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
-  
-[ 601.484138] smsc95xx 1-1.1:1.0: eth0: kevent 4 may have been dropped
+  ```
 
 This can can also be noted in the ping times to the local router, which are of the order of 0.9ms normally and 500-2500ms when a mouse and keyboard are plugged into the hub.
 
