@@ -1,6 +1,6 @@
 ---
-title: Particle Physics in Apache Beam, a terrible idea?
-date: 2019-12-28T16:17:01+10:00
+title: Is Particle Physics in Apache Beam a terrible idea?
+date: 2019-12-27T16:17:01+10:00
 author: aaron
 layout: post
 categories:
