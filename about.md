@@ -7,7 +7,7 @@ layout: page
 **About Me:**
 
 
-I'm a software developer working in Melbourne. Day to day I develop web apps and backend applications in either Java or Javascript.
+I'm a software developer working in Sydney. Day to day I develop web apps and backend applications in either Java or Javascript.
 
 Previously I obtained my PhD from Deakin University, Australia. I originally started my PhD under the direction of Prof. Tiffany R. Walsh at the University of Warwick, before transferring to Deakin to rejoin Prof.  Walsh in 2012. My background is primarily in physics where I have a bachelors and MSc both from Warwick, further details about my academic achievements can be found [here](http://aaron-brown.net/blog/?page_id=47 "Academic").
 

@@ -12,6 +12,8 @@ collections:
   category:
     output: true
   software:
+    output: true
+  scrapbook:
     output: true  
 
 defaults:
