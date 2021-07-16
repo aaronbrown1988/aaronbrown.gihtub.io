@@ -1,6 +1,6 @@
 ---
 title: Side Projects, hobbies, and the next shiney thing
-date: 2019-12-27T16:17:01+10:00
+date: 2021-07-09T16:17:01+10:00
 author: aaron
 layout: post
 categories:
@@ -13,7 +13,7 @@ tags:
 
 I've been reading Cal Newport's Digital Minimalism, and it got me thinking about Side Projects, hobbies in its context of "Digital Minimalism"
 
-Coming up with side projects and new cool ideas of things to try, seems to the be be pretty straight-forward. Thankfully I work in an industry of new an novel technologies and paradigms. There's always something to learn and something that could be done better or differently. Outside of work, being interested in Electronics, Radio, RC Cars, and Photography, again provides yets more sources of new and novel things to explore and investigate.
+Coming up with side projects and new cool ideas of things to try, seems to the be pretty straight-forward. Thankfully I work in an industry full of new an novel technologies and paradigms. There's always something to learn and something that could be done better or differently. Outside of work, being interested in Electronics, Radio, RC Cars, and Photography, again provides yet more sources of new and novel things to explore and investigate.
 
 I've even ambitiously made a [list of future projects]({% link _scrapbook/future_project_ideas.md %}), for times when I'm _bored_ (an idea I got from [M1GEO](https://www.george-smart.co.uk/scrapbook/future_ideas/), and truth be told, some of the items on the list have been there for years! I suspect there are some that will never get started, let alone finished. 
 

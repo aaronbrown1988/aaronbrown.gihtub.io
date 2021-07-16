@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "deploy": "firebase deploy --only hosting --token "
+    "deploy": "firebase deploy --only hosting --token ",
+    "login": "firebase login:ci"
   },
   "repository": {
     "type": "git",
