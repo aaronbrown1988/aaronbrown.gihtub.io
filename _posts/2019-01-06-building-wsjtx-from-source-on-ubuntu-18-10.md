@@ -54,7 +54,7 @@ cd ../../
 
 ## Checkout and build WSJTX
 
-Once the custom version of hamlib has been build and installed into ~/hamlib-prefix we can build WSJTX. The following snippet installs the WSJTX libaries into ~/wsjtx/output, this was to keep it separate from the package manager delivered version. However, this can be easily changed for a different directory by modifying the INSTALL_PREFIX parameter.  
+Once the custom version of hamlib has been build and installed into ~/hamlib-prefix we can build WSJTX. The following snippet installs the WSJTX libraries into ~/wsjtx/output, this was to keep it separate from the package manager delivered version. However, this can be easily changed for a different directory by modifying the INSTALL_PREFIX parameter.  
 
 
 <pre class="wp-block-code"><code>mkdir wsjtx

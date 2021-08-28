@@ -13,8 +13,8 @@ tags:
 ## Why?
 
 As part of creating the [custom wspr spot server]({% post_url 2019-01-06-creating-a-custom-wspr-spot-server %}) and [building WSJTX from source]({% post_url 2019-01-06-building-wsjtx-from-source-on-ubuntu-18-10 %}) I created a docker container that contained WSJTX build from source
-such that I could keep the version of WSJTX that I was build seperate from the one that I had on my local machine, it also meant that once build I could use that version of 
-WSJTX anywhere I had docker and not worry about missing dependancies.
+such that I could keep the version of WSJTX that I was build separate from the one that I had on my local machine, it also meant that once build I could use that version of 
+WSJTX anywhere I had docker and not worry about missing dependencies.
 
 ## Building the container
 
@@ -66,7 +66,7 @@ allows for easier access to the other tools that come with WSJTX.
 ## Running the container on Linux
 
 In order to run the container on Linux, we need to solve 2 problems. Firstly we need the container to be able to access the Xserver running on the host machine and secondly, we need the container to be able to access the 
-audio devices on the host machine. Thankfully [jessfrazel]() has a blog post on doing just that where they run [spotify in a container]().  So for our use case this becomes:
+audio devices on the host machine. Thankfully [jessie frazelle](https://blog.jessfraz.com) has a blog post on doing just that where they run [spotify in a container](https://blog.jessfraz.com/post/docker-containers-on-the-desktop/).  So for our use case this becomes:
 
 ```bash
 docker -it --device /dev/snd:/dev/snd -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix$DISPLAY wsjtx 

@@ -11,7 +11,7 @@ tags:
   - Arduino
 ---
 
-Below is some code I cobbled together to produce GPS lock a Sillicon Labs DDS. This was inspired by a need George [M1GEO](https://www.george-smart.co.uk) had for a frequency stable DDS. This work is a derivative of the code found [here](), and addapted to suit our needs and the DDS we had to hand.
+Below is some code I cobbled together to produce GPS lock a Silicon Labs DDS. This was inspired by a need George [M1GEO](https://www.george-smart.co.uk) had for a frequency stable DDS. This work is a derivative of the code found [here](), and adapted to suit our needs and the DDS we had to hand.
 
 ```c
 #include <Wire.h>

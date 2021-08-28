@@ -13,7 +13,7 @@ tags:
 
 ## Introduction
 
-During my day job, I help a number of different organisations to build data warehouses on Google Cloud Platform, and one of the key products that make this possible at scale is [Dataflow](https://cloud.google.com/dataflow/). Dataflow is a servless product that allows for massive scaling for trivially parellisable problems, such as those typically found in ETL (Exract Transform and Load) applications. This allows the developer to focus on solving the business problem and delivering value, without foucsing on scaling and performance. For 90% of cases this is true... let's talk about that 10%.
+During my day job, I help a number of different organisations to build data warehouses on Google Cloud Platform, and one of the key products that make this possible at scale is [Dataflow](https://cloud.google.com/dataflow/). Dataflow is a serverless product that allows for massive scaling for trivially parellisable problems, such as those typically found in ETL (Extract Transform and Load) applications. This allows the developer to focus on solving the business problem and delivering value, without focusing on scaling and performance. For 90% of cases this is true... let's talk about that 10%.
 
 ## The problem
 
@@ -21,9 +21,9 @@ I got an email one morning about a dataflow pipeline that had been running for m
 
 ## Digging deeper
 
-We were making use of the standard [Apache Beam](https://beam.apache.org/) transforms for both reading the data from a textfile and for inserting it into BigQuery. So we figured that these were not the issue, given that people far smarter than I would have come accross this issue and raised a bug report if the performance had been this bad. Pointing at something to do with our application. 
+We were making use of the standard [Apache Beam](https://beam.apache.org/) transforms for both reading the data from a text file and for inserting it into BigQuery. So we figured that these were not the issue, given that people far smarter than I would have come across this issue and raised a bug report if the performance had been this bad. Pointing at something to do with our application. 
 
-The [TextIO](https://beam.apache.org/releases/pydoc/2.6.0/apache_beam.io.textio.html) plugin natively supports decompressing files, but this pipeline seemed to be stuck using a single node, why was this? Looking at the dataflow graph I noticed that all of the steps were lit up green, meaning that they had been fused together dataflow, so each bundle was being shuffled through from start to finish. I'd seen this take a while before when using an external datasource as a step. So I added a quick [PTransform](https://beam.apache.org/documentation/programming-guide/#applying-transforms) to key, group, and ungroup the records between reading the file and sending it to BQ. This would effectively decouple reading the file from writing it into BigQuery, as Beam can't fuse the steps either side of the group operation. 
+The [TextIO](https://beam.apache.org/releases/pydoc/2.6.0/apache_beam.io.textio.html) plugin natively supports decompressing files, but this pipeline seemed to be stuck using a single node, why was this? Looking at the dataflow graph I noticed that all of the steps were lit up green, meaning that they had been fused together dataflow, so each bundle was being shuffled through from start to finish. I'd seen this take a while before when using an external data source as a step. So I added a quick [PTransform](https://beam.apache.org/documentation/programming-guide/#applying-transforms) to key, group, and ungroup the records between reading the file and sending it to BQ. This would effectively decouple reading the file from writing it into BigQuery, as Beam can't fuse the steps either side of the group operation. 
 
 This sped up the reading of the file, and it now took less than 3 minutes to read the file. But the whole pipeline was stuck on a single node, and only processing 90 elements (rows) per second. Giving an approximate run time of ~ 4hrs. However, if not constrained dataflow will aim for 1000s of elements/s,  So whilst this was better something still wasn't quite right.
 
@@ -33,9 +33,9 @@ In order to understand why the performance was poor, I unzipped the file and fou
 
 When processing data from sources, Beam uses a [range tracker](https://beam.apache.org/documentation/io/developing-io-python/) to work out how to break data up into bundles, which can be shuffled between worker nodes where possible to allow it to scale to massive numbers of nodes. However this can only be determined by from the input, which in our case is compressed. This leads to beam incorrectly trying to keep everything in too few bundles for the size of the resulting file. Leading it to incorrectly assume that a single node is required as there is no other way to break the data up. 
 
-Thankfully, we know better, and we can tell Beam this. There's a utility transform, called [Reshuffle](https://beam.apache.org/documentation/transforms/python/other/reshuffle/), burried in the beam manual that groups all of the elements by a random key into a single window and reshuffles the data into new bundles. Effectly telling Beam, "have another go at breaking this one up".
+Thankfully, we know better, and we can tell Beam this. There's a utility transform, called [Reshuffle](https://beam.apache.org/documentation/transforms/python/other/reshuffle/), buried in the beam manual that groups all of the elements by a random key into a single window and reshuffles the data into new bundles. Effectively telling Beam, "have another go at breaking this one up".
 
-Did it make a difference? Did it ever! Adding this additional step took the processing time for this pipeline from more than 12 hrs to less than 30 minutes! I removed my hastily thrown togther PTransform, put the other niceities back in and the customer was happy. 
+Did it make a difference? Did it ever! Adding this additional step took the processing time for this pipeline from more than 12 hrs to less than 30 minutes! I removed my hastily thrown together PTransform, put the other niceties back in and the customer was happy. 
 
 ## Lessons Learned
 

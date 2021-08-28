@@ -7,7 +7,7 @@ layout: page
 ---
 
 # What is it? 
- {{page.title}} is an Angular web app for scroing and managing trampoline competitions. It also includes the ability to add wireless sensors to the trampoline to measure time of flight.
+ {{page.title}} is an Angular web app for scoring and managing trampoline competitions. It also includes the ability to add wireless sensors to the trampoline to measure time of flight.
 
 # Why?
 
@@ -15,11 +15,11 @@ layout: page
 
 # Technology
 
-This project is developed as a cloud-native web application and is completely serveless (Wow! buzz word bingo alert). The main web-app is served directly from a Google cloud storage bucket, with the backend api calls being implemented in Node.js and are run using Google Cloud Functions. Sensors are managed by the Cloud-Core, with data being streamed into a couple of Pub Sub Queues, these call additional Cloud Functions which store the data into Google Cloud Data Store. The primary choice for this technology stack was a want to not have to maintain servers or infrastructure. I've used App engine for this task previously, however I wanted to try out Cloud Functions.
+This project is developed as a cloud-native web application and is completely serverless (Wow! buzz word bingo alert). The main web-app is served directly from a Google cloud storage bucket, with the backend api calls being implemented in Node.js and are run using Google Cloud Functions. Sensors are managed by the Cloud-Core, with data being streamed into a couple of Pub Sub Queues, these call additional Cloud Functions which store the data into Google Cloud Data Store. The primary choice for this technology stack was a want to not have to maintain servers or infrastructure. I've used App engine for this task previously, however I wanted to try out Cloud Functions.
 
 
 # Hardware
 
-Hardware was to be an esp2866, with a custome designed sensing element, although finding the required libraries for generating JWT (JSON web Tokens) for this proved to be somewhat difficult. So the initial protoype will be built using a RapsberrpyPi model 3, as I can use Javascript libraries from other parts of the project to cut down on the debugging and development time.
+Hardware was to be an esp2866, with a custom designed sensing element, although finding the required libraries for generating JWT (JSON web Tokens) for this proved to be somewhat difficult. So the initial proto-type will be built using a Raspberry Pi model 3, as I can use Javascript libraries from other parts of the project to cut down on the debugging and development time.
 
  
