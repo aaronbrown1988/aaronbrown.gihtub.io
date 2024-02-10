@@ -22,8 +22,8 @@ These projects focus more on developing software, either locally or to run in th
 
 
 * Python/NodeJS on Microcontrollers
-    * Unicorn Lights
-    * Weather monitor
+    * ~Unicorn Lights~
+    * ~Weather monitor~
     * ~~Trampoline app sensor~~
 * ~~Electron App~~
     * ~~Maybe for my WSPR app?~~
@@ -79,7 +79,7 @@ These projects focus more on developing software, either locally or to run in th
 
 ## Photography
 * Long expose of stars
-* Night time/ long expose of Yarra River
+* ~Night time/ long expose of Yarra River~
 
 
 ## 3D printing / Mechanical / Construction projects
