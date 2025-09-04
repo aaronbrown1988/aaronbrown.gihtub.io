@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "deploy": "firebase deploy --only hosting --token ",
-    "login": "firebase login:ci"
+    "login": "firebase login:ci",
+    "build": "bundle install --path vendor && bundle exec jekyll build -d public"
   },
   "repository": {
     "type": "git",
