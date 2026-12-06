@@ -1,4 +1,4 @@
-baseURL = "https://aaron-brown.dev/"
+baseURL = "https://www.aaron-brown.dev/"
 title = "Aaron Brown"
 locale = "en-au"
 
@@ -52,3 +52,7 @@ locale = "en-au"
   name = "Software"
   pageRef = "/software"
   weight = 50
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
