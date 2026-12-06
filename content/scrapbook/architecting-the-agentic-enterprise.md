@@ -1,7 +1,7 @@
 ---
 title: "Architecting the Agentic Enterprise: Key Takeaways for AI Platform Leads"
 description: Notes from AWS Summit 2026 on data foundations, agent security and observability
-date: 2026-05-14
+date: 2026-05-14T14:17:38+10:00
 tags:
   - Conferences
   - AI

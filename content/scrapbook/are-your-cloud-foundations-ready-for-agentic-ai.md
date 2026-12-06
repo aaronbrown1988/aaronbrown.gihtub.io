@@ -1,7 +1,7 @@
 ---
 title: Are Your Cloud Foundations Ready for Agentic AI?
 description: Notes from AWS Summit 2026 on legacy migration, distributed systems and data architecture for agents
-date: 2026-05-14
+date: 2026-05-14T14:06:31+10:00
 tags:
   - Conferences
   - AI
