@@ -22,7 +22,7 @@ The slides from that presentation are available [here](https://docs.google.com/p
 One of the questions I've been asked since the presentation is, _"How do I find  amateur radio applications?"/"I could only find one or two programs "._ These are both very valid questions, and the answer is that the default software store somewhat fails amateurs in this instance.  For instance here is a screenshot from the Linux Mint's default package manager which is somewhat typical:
 
 
-![Ubuntu Software Manager]({{ "/wp-content/uploads/2014/11/software-manager-300x247.png" | absolute_url }})
+![Ubuntu Software Manager](/images/linux-and-amateur-radio/software-manager-300x247.png)
 
 
 <span style="line-height: 1.5">Here it isn't obvious under which heading one would find applications suitable for use with amateur radio. One of my preferred package mangers for just browsing the list to find things is <em>Synaptic. </em>Synaptic is a slightly older package manager, with less graphical buttons, but for our purposes it has a distinct advantage in that it groups all (well most) amateur radio radio applications into one place.  Synaptic can be install through your default package manager (the one above)  or opening a terminal and entering the following command:</span>
@@ -33,7 +33,7 @@ One of the questions I've been asked since the presentation is, _"How do I find 
 
 Once it's installed, it can be found under the System or Administration menus and running it will present an window like this:
 
-![Default view of the synaptic Package manger]({{ "/wp-content/uploads/2014/11/synaptic-300x216.png" | absolute_url }})
+![Default view of the synaptic Package manger](/images/linux-and-amateur-radio/synaptic-300x216.png)
 
 In this view we have categories of the different packages listed on the left panel, with a list of packages on the right and a short description of each package listed in the panel just below that.  In this view we can see that we are currently browsing the 'Amateur Radio' category, in which we have selected the 'twclock' (just off screen).   Some good categories to look in are 'Amateur Radio' 'Electronics'  and maybe  'Embedded Devices' if your interested in ARM development.  For our purposes there are little difference between those marked as 'Contrib' and 'Non-free',  as these relate to who maintains the package and the openness of the license respectively. For instance  the schematic capture software Eagle  is in Electronics (non-Free) as it has a component you  pay for.
 

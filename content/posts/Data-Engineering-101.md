@@ -17,7 +17,7 @@ warehouse, Data Lake and more recently a Data lake house. But what do they all m
 
 Data Warehouse's came first in the data engineering journey, and typically featured many items such as data marts and ETL  (Extract Transform and Load) jobs. These can be anything from a collection of on premise data base instances, to set of Hive tables hosted in AWS. The main feature here is that the data in the warehouse is typically loaded and processed in batches. This is then made available to the end users either through extracts and the ubiquitous CSV files or through direct connections.  Notable examples here include Oracle Databases, Spark and Hive tables.
 
-![Terrible drawing of a data warehouse]({{"wp-content/uploads/Screenshot 2023-10-01 at 10.21.06 pm.png" | absolute_url}})
+![Terrible drawing of a data warehouse](/images/data-engineering-101/screenshot-2023-10-01-at-10.21.06-pm.png)
 
 The main advantage of data warehouses is that the data is high structured, helping to ensure consistency between data sets and different reports. However this can form part of it's biggest disadvantage, life and business is forever changing and streaming data in to such a solution is often costly and difficult. Enter...
 
@@ -25,13 +25,13 @@ The main advantage of data warehouses is that the data is high structured, helpi
 
 Data lake's aim to address the issues of Data Warehouse's by focusing on ingesting streams of events and storing them in the raw form. Then with the aid of a analytics tool, these can be analysed in near real-time to produce business insights. However the downside of this approach is that doesn't enforce transactions, or schema's, leading to a lack of consistency and isolation, making it often not practical to combine streaming and batch data. 
 
-![Even worse drawing of a Datalake]({{"wp-content/uploads/Screenshot 2023-10-01 at 10.21.21 pm.png" | absolute_url}})
+![Even worse drawing of a Datalake](/images/data-engineering-101/screenshot-2023-10-01-at-10.21.21-pm.png)
 
 ## Data Lake House
 
 First brought, and to my knowledge championed by the team at Databricks[1], the idea is to combine the two concepts above to achieve the best of both.  A Lake house supports transactions and works to ensure that schemas are enforced, whilst trying to retain the flexibility and speed of a data lake when driving insights from unstructured streams of data. In this approach data is streamed into and out of the lake to support near real-time reporting as is often expect in modern businesses. A key feature that supports this, and other modern workloads such as ML is the separation of compute and storage.
 
-![Shockingly bad drawing of a datalake house]({{"wp-content/uploads/Screenshot 2023-10-01 at 10.21.33 pm.png" | absolute_url}})
+![Shockingly bad drawing of a datalake house](/images/data-engineering-101/screenshot-2023-10-01-at-10.21.33-pm.png)
 
 
 ## Conclusion

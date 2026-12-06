@@ -21,7 +21,7 @@ Below is a review I wrote for the [Geelong Radio and Electronics Society (VK3ANR
 
 Last month sees the advent of a second update to the model B, the model B+. The B+ comes with the notable change being the addition of two more USB ports and a slimmer form factor. All the connectors are aligned with board edges rather than the random overhanging shapes of the previous versions, see the picture below for a comparison between the two.
 
-![>Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm]({{ "//wp-content/uploads/2014/09/RPI_Comp_small-300x200.jpg" | absolute_url }})
+![>Raspberry Pi Model B with the model B+ towards the bottom of the picture. The grid is 10mmx10mm](/images/raspberry-pi-b-review/rpi-comp-small-300x200.jpg)
 
 
 In addition to this, the low drop-out regulators of the previous version have been replaced with switch mode equivalents. This, according to the foundation, has reduced the power consumption by up to 1W[1] and should improve the Pi’s ability to handle lower quality power supplies. This is by far one of the more important changes, as anyone who has posted a query to a Raspberry Pi discussion board can tell you, the first suggestion was always “Get a better power supply”.

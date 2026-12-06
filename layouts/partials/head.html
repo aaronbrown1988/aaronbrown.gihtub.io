@@ -1,0 +1,13 @@
+{{- $css := resources.Get "css/main.scss" | toCSS (dict "includePaths" (slice "assets/sass")) | minify | fingerprint -}}
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{{ if and .Title (not .IsHome) }}Aaron Brown - {{ .Title }}{{ else }}{{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ if and .IsPage .Summary }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}">
+
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "feed.xml" | absURL }}">
+</head>

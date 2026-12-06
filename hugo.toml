@@ -1,0 +1,54 @@
+baseURL = "https://aaron-brown.dev/"
+title = "Aaron Brown"
+locale = "en-au"
+
+[params]
+  description = "A collection of half-baked software  and hardware projects"
+  github_username = "aaronbrown1988"
+  twitter_username = "aaronbrown1988"
+  linkedin_url = "aaron-brown-26651a73"
+  linkedin_username = "Aaron Brown"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[permalinks.page]
+  posts = "/:year/:month/:day/:slug/"
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[outputFormats.RSS]
+  baseName = "feed"
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 10
+
+[[menus.main]]
+  name = "Academic"
+  pageRef = "/academic"
+  weight = 20
+
+[[menus.main]]
+  name = "Blog"
+  pageRef = "/posts"
+  weight = 30
+
+[[menus.main]]
+  name = "Scrapbook"
+  pageRef = "/scrapbook"
+  weight = 40
+
+[[menus.main]]
+  name = "Software"
+  pageRef = "/software"
+  weight = 50

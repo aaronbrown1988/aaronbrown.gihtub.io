@@ -32,7 +32,7 @@ The next thing to do is to use something like ADSB Scope (http://www.sprut.de/el
 I did this with limited success:
 
 
-![Success... kinda...]({{ "/wp-content/uploads/2013/05/adsbscope-300x168.png" | absolute_url }})
+![Success... kinda...](/images/ads-b/adsbscope-300x168.png)
 
 
 I left it running over night and whilst I was at work and managed to get a fairly long list of planes that had gone by:

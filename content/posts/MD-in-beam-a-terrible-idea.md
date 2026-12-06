@@ -41,12 +41,12 @@ So the basic algorithm is as follows:
 ## Limitations - Loops?
 So right off the bat we run into a limitation, Apache Beam can only process Acyclic graphs. So any processing procedure we come up with cannot have any loops in it. Which given the nature of our algorithm above is a bit of an issue. To work round this we'll take inspiration from `gcc` and it's `--fun-roll-loops` optimisation option and unroll the main loop into distinct processing steps. Now, if you think this would make a horrific graph, you would be right. See the following:
 
-![Initial Dataflow Graph]({{"wp-content/uploads/df-initial.PNG" | absolute_url}})
+![Initial Dataflow Graph](/images/md-in-beam-a-terrible-idea/df-initial.png)
 
 
 Now this graph looks worse than it is, I had a shared system configuration object which I was using as a side input. This also lead to Beam taking for ever to generate the graph. I refactored this away, as the steps and number of particles are effectively static anyway.
 
-![A slightly More sane Dataflow Graph]({{"wp-content/uploads/df-unrollerd.PNG" | absolute_url}})
+![A slightly More sane Dataflow Graph](/images/md-in-beam-a-terrible-idea/df-unrollerd.png)
 
 
 ## How does it Run?

@@ -7,7 +7,7 @@ layout: page
 ---
 
 # What is it? 
- {{page.title}} is an Angular web app for scoring and managing trampoline competitions. It also includes the ability to add wireless sensors to the trampoline to measure time of flight.
+ Cloud Score is an Angular web app for scoring and managing trampoline competitions. It also includes the ability to add wireless sensors to the trampoline to measure time of flight.
 
 # Why?
 

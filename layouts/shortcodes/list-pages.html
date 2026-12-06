@@ -1,0 +1,6 @@
+{{ range .Page.Pages }}
+<li>
+  <h2><a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Description }}</p>
+</li>
+{{ end }}

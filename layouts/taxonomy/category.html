@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="blog list">
+  <h1>Filed Under <small>#{{ .Title }}</small></h1>
+
+  {{ range .Pages }}
+    <h2>
+      <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+  {{ end }}
+</div>
+{{ end }}

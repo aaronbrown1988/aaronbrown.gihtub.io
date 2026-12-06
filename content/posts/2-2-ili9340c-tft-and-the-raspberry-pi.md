@@ -15,7 +15,7 @@ tags:
 This page describes how I went about connecting a small 2.2" TFT display to the Raspberry Pi. This page is mainly for reference about what chip is in the display and what modules are required to make it work.
 
 
-![X server running on the 2.2" TFT in portrait mode.]({{ "/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" | absolute_url }})
+![X server running on the 2.2" TFT in portrait mode.](/images/2-2-ili9340c-tft-and-the-raspberry-pi/pitft-xserver-300x200.jpg)
 
 
 ## The hardware
@@ -157,7 +157,7 @@ LCD PinRPI PinRPI Pin #
 </table>
 
 Giving a cable that looks something like this:
-![26 way ribbon cable cut and soldered to the TFT]({{ "/wp-content/uploads/2014/06/piTft_cable-300x200.jpg" | absolute_url }})
+![26 way ribbon cable cut and soldered to the TFT](/images/2-2-ili9340c-tft-and-the-raspberry-pi/pitft-cable-300x200.jpg)
 
 
 &nbsp;
@@ -197,4 +197,4 @@ and the following to /boot/cmdline.txt
 
 Then you should get something that looks like this:
 
-![X server running on the 2.2" TFT in portrait mode.]({{ "/wp-content/uploads/2014/06/piTfT_Xserver-300x200.jpg" | absolute_url }})
+![X server running on the 2.2" TFT in portrait mode.](/images/2-2-ili9340c-tft-and-the-raspberry-pi/pitft-xserver-300x200.jpg)

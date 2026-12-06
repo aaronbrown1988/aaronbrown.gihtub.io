@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="wrapper">
+    <h2 class="footer-heading">{{ site.Title }}</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>{{ site.Title }}</li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        <ul class="social-media-list">
+          {{ with site.Params.github_username }}
+          <li><a href="https://github.com/{{ . }}"><span class="icon icon--github">{{ partial "icon-github.svg" }}</span><span class="username">{{ . }}</span></a></li>
+          {{ end }}
+          {{ with site.Params.twitter_username }}
+          <li><a href="https://twitter.com/{{ . }}"><span class="icon icon--twitter">{{ partial "icon-twitter.svg" }}</span><span class="username">{{ . }}</span></a></li>
+          {{ end }}
+          {{ with site.Params.linkedin_username }}
+          <li><a href="https://linkedin.com/in/{{ site.Params.linkedin_url }}"><span class="icon icon--github">{{ partial "icon-linkedin.svg" }}</span><span class="username"> {{ . }}</span></a></li>
+          {{ end }}
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p>{{ site.Params.description }}</p>
+      </div>
+    </div>
+  </div>
+</footer>

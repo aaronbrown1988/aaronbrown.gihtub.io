@@ -12,7 +12,7 @@ tags:
 I recently purchased a small DDS board from ebay for $5 for use in a future project, I'd also seen on the internet a frequency counting library for the arduino and thought this the perfect time put the two together, just to see how they both worked.
 
 
-![AD9850 DDS module]({{ "/wp-content/uploads/2013/07/DSC_0634-271x300.jpg" | absolute_url }})
+![AD9850 DDS module](/images/ad9850-40mhz-dds/dsc-0634-271x300.jpg)
 
 &nbsp;
 
