@@ -1,10 +1,11 @@
 ---
 Title:  Making Memes not HR Violations
-date: 2022-12-10T16:17:01+10:00
+date: 2026-12-06T15:17:01+10:00
 author: aaron
 layout: post
 categories:
   - Opinion
+  - AI
 tags:
 
 ---
